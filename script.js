@@ -354,7 +354,7 @@ async function loadContent() {
             <div class="release-meta">${r.year}${r.type ? ' · ' + tc(r.type) : ''}</div>
             <p class="release-description">${tc(r.description).replace(/\n/g, '<br>')}</p>
             ${shareButton(rid)}
-            ${r.bandcamp_embed_id ? `<div class="bandcamp-player"><iframe style="border:0;width:100%;height:330px" src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcamp_embed_id}/size=large/bgcol=8252fe/linkcol=f5f500/tracklist=true/artwork=small/" seamless></iframe></div>` : (r.link ? `<a class="release-listen-btn" href="${r.link}" target="_blank" rel="noopener">${t('release.listen')}</a>` : '')}
+            ${r.bandcamp_embed_id ? `<div class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcamp_embed_id}/size=large/bgcol=8252fe/linkcol=f5f500/tracklist=true/artwork=small/">${embedGate(r.link)}</div>` : (r.link ? `<a class="release-listen-btn" href="${r.link}" target="_blank" rel="noopener">${t('release.listen')}</a>` : '')}
           </div>
         </div>
       `;
@@ -374,6 +374,8 @@ async function loadContent() {
       </a>
     `;
   }).join('');
+
+  try { if (localStorage.getItem('embeds-ok') === '1') document.querySelectorAll('.bandcamp-player[data-src]').forEach(loadEmbed); } catch (e) {}
 
   // Videos
   const vidGrid = document.getElementById('videos-grid');
@@ -677,6 +679,25 @@ function sendContactForm(e, toEmail) {
   const subject = encodeURIComponent(t('mail.subject', { name }));
   const body = encodeURIComponent(`${t('mail.from')}: ${name} <${from}>\n\n${msg}`);
   window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+}
+
+// Bandcamp player only loads after a click (it brings Google Analytics along).
+// "always load" is remembered in this browser.
+function embedGate(link) {
+  return `<div class="embed-gate">
+      <button type="button" class="rider-btn embed-load" onclick="loadEmbed(this.closest('.bandcamp-player'))">&#9654; ${t('embed.load')}</button>
+      <label class="embed-remember"><input type="checkbox"> ${t('embed.remember')}</label>
+      <p class="embed-note">${t('embed.note')}</p>
+      ${link ? `<a class="embed-direct" href="${link}" target="_blank" rel="noopener">${t('release.listen')}</a>` : ''}
+    </div>`;
+}
+
+function loadEmbed(box) {
+  if (!box || !box.dataset.src) return;
+  const remember = box.querySelector('.embed-remember input');
+  if (remember && remember.checked) { try { localStorage.setItem('embeds-ok', '1'); } catch (e) {} }
+  box.innerHTML = `<iframe style="border:0;width:100%;height:330px" src="${box.dataset.src}" seamless title="Bandcamp"></iframe>`;
+  delete box.dataset.src;
 }
 
 // Encode a photo gallery [{src, credit}] for safe use inside a single-quoted onclick attribute.

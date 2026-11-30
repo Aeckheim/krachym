@@ -55,6 +55,8 @@ const I18N = {
     'cookie.body': 'this site uses no tracking cookies.<br>only technically necessary data.',
     'cube.click': 'click me',
     'lang.label': 'Language',
+    'embed.load': 'load player', 'embed.remember': 'always load',
+    'embed.note': 'The player is loaded from Bandcamp – this sends data to Bandcamp and Google Analytics.',
   },
   ja: {
     'nav.about': 'プロフィール', 'nav.releases': 'リリース', 'nav.photos': '写真', 'nav.videos': '動画',
@@ -83,6 +85,8 @@ const I18N = {
     'cookie.body': 'このサイトはトラッキングCookieを使用していません。<br>技術的に必要なデータのみを扱います。',
     'cube.click': 'クリックしてね',
     'lang.label': '言語',
+    'embed.load': 'プレーヤーを読み込む', 'embed.remember': '次回から自動で読み込む',
+    'embed.note': 'プレーヤーはBandcampから読み込まれます。その際、BandcampとGoogle Analyticsにデータが送信されます。',
   },
 };
 

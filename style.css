@@ -1881,3 +1881,18 @@ html[lang="ja"] #releases .section-title { font-size: calc(clamp(1.5rem, 4vw, 2.
 @supports (overflow: clip) {
   html, body { overflow-x: clip; }
 }
+
+/* Bandcamp player: loads only after a click */
+.embed-gate {
+  min-height: 330px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.9rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(245,245,0,0.35);
+  background: rgba(0,0,0,0.12);
+  font-family: var(--font-mono);
+}
+.embed-gate .embed-load { cursor: pointer; font-size: 0.9rem; }
+.embed-remember { font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+.embed-remember input { accent-color: #f5f500; width: 15px; height: 15px; }
+.embed-note { font-size: 0.7rem; line-height: 1.5; opacity: 0.75; max-width: 34em; margin: 0; }
+.embed-direct { font-size: 0.75rem; font-weight: 700; text-decoration: underline; color: inherit; }
