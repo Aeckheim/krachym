@@ -804,7 +804,7 @@ function _lbKeyHandler(e) {
 // the screen. Works on PC, Android and iPhone (click fires on tap too).
 // Capped so the page can't get flooded.
 (function initButterflyClone() {
-  const BUTTERFLY_SRC = 'https://sengpielaudio.com/ANSchmetterling01.gif';
+  const BUTTERFLY_SRC = 'images/butterfly.gif';
   const MAX_BUTTERFLIES = 50;
   const reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
