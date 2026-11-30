@@ -814,16 +814,27 @@ function updateTypoPreview() {
 // ── BUILDER: SECTION ORDER ──
 
 const SECTIONS_META = [
+  { id: 'upcoming', label: 'Upcoming (kommende Shows mit Fotos)' },
   { id: 'about',    label: 'About'    },
   { id: 'releases', label: 'Releases' },
-  { id: 'photos',   label: 'Photos'   },
   { id: 'videos',   label: 'Videos'   },
-  { id: 'live',     label: 'Live'     },
+  { id: 'merch',    label: 'Merch'    },
+  { id: 'photos',   label: 'Photos'   },
+  { id: 'rider',    label: 'Stage Rider' },
+  { id: 'live',     label: 'Live (alle Shows)' },
+  { id: 'media',    label: 'Media'    },
 ];
 
+// Sections not yet in a saved order are added at the end so they can be moved
+function fullSectionOrder() {
+  const saved = (data.meta && data.meta.section_order) || [];
+  const order = saved.filter(id => SECTIONS_META.some(s => s.id === id));
+  SECTIONS_META.forEach(s => { if (!order.includes(s.id)) order.push(s.id); });
+  return order;
+}
+
 function renderSectionOrder() {
-  const defaultOrder = SECTIONS_META.map(s => s.id);
-  const order = (data.meta && data.meta.section_order) || defaultOrder;
+  const order = fullSectionOrder();
   const list = document.getElementById('section-order-list');
   list.innerHTML = order.map((id, i) => {
     const sec = SECTIONS_META.find(s => s.id === id);
@@ -880,8 +891,7 @@ function renderSectionOrder() {
 })();
 
 function moveSectionItem(i, dir) {
-  const defaultOrder = SECTIONS_META.map(s => s.id);
-  const order = (data.meta && data.meta.section_order) || defaultOrder;
+  const order = fullSectionOrder();
   const j = i + dir;
   if (j < 0 || j >= order.length) return;
   [order[i], order[j]] = [order[j], order[i]];

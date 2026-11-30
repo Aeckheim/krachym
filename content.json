@@ -718,11 +718,15 @@
     "font": "sans",
     "heading_scale": "xlarge",
     "section_order": [
+      "upcoming",
       "about",
       "releases",
       "videos",
+      "merch",
+      "photos",
+      "rider",
       "live",
-      "photos"
+      "media"
     ],
     "sections": {
       "about": {
@@ -742,6 +746,10 @@
         "color": "#f5f500"
       },
       "live": {
+        "bg": "#f40006",
+        "color": "#f5f500"
+      },
+      "upcoming": {
         "bg": "#f40006",
         "color": "#f5f500"
       }

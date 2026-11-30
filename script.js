@@ -174,25 +174,23 @@ async function loadContent() {
     // Section order + 3D depth planes
     // Planes cycle: front(300) > circles(200) > mid(150) > shapes(100) > back(50)
     // → sections alternate between hiding circles, showing them, and going behind everything
+    // All movable sections, in their default order. section_order (dashboard) decides the
+    // order; sections missing there are slotted in after their default predecessor.
+    const ALL_SECTIONS = ['upcoming', 'about', 'releases', 'videos', 'merch', 'photos', 'rider', 'live', 'media'];
     const sectionOrder = (c.meta.section_order && c.meta.section_order.length)
-      ? c.meta.section_order
-      : ['about', 'releases', 'photos', 'videos', 'live'];
+      ? c.meta.section_order.filter(id => ALL_SECTIONS.includes(id))
+      : ALL_SECTIONS.slice();
+    ALL_SECTIONS.forEach((id, i) => {
+      if (sectionOrder.includes(id)) return;
+      const prev = ALL_SECTIONS.slice(0, i).reverse().find(p => sectionOrder.includes(p));
+      sectionOrder.splice(prev ? sectionOrder.indexOf(prev) + 1 : 0, 0, id);
+    });
     const depthPlanes = [300, 50, 150, 50, 300]; // front, back, mid, back, front
-    if (c.meta.section_order && c.meta.section_order.length) {
-      const anchor = document.getElementById('imprint');
-      if (anchor) sectionOrder.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) anchor.before(el);
-      });
-      // Merch always follows the releases
-      const merch = document.getElementById('merch'), rel = document.getElementById('releases');
-      if (merch && rel) rel.after(merch);
-      // Sections outside section_order (rider, media) always sit right above the imprint
-      ['rider', 'media'].forEach(id => {
-        const el = document.getElementById(id);
-        if (anchor && el) anchor.before(el);
-      });
-    }
+    const anchor = document.getElementById('imprint');
+    if (anchor) sectionOrder.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) anchor.before(el);
+    });
     sectionOrder.forEach((id, i) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -291,13 +289,13 @@ async function loadContent() {
       <div class="hero-shows-strip" style="${c.meta.nav_bg ? `background:${c.meta.nav_bg};` : ''}${c.meta.nav_color ? `color:${c.meta.nav_color};` : ''}">
         <span class="hero-shows-label">${t('strip.label')}</span>
         ${preview.map(s => `
-          <a href="#live" class="hero-show-item">
+          <a href="#upcoming" class="hero-show-item">
             <span class="hero-show-date">${formatDate(s.date)}</span>
             <span class="hero-show-sep">—</span>
             <span class="hero-show-venue">${s.venue}, ${s.city}</span>
           </a>
         `).join('')}
-        ${hasMore ? `<a href="#live" class="hero-shows-more">${t('strip.more', { n: upcoming.length - 2 })}</a>` : ''}
+        ${hasMore ? `<a href="#upcoming" class="hero-shows-more">${t('strip.more', { n: upcoming.length - 2 })}</a>` : ''}
       </div>
     `;
   }
@@ -409,8 +407,10 @@ async function loadContent() {
     .filter(s => new Date(s.date + 'T00:00:00') < showToday)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  function renderShows(shows, containerId) {
+  // withIds=false for the second listing of the same shows (ids/deep links must exist only once)
+  function renderShows(shows, containerId, withIds = true) {
     const el = document.getElementById(containerId);
+    if (!el) return;
     if (!shows || shows.length === 0) {
       el.innerHTML = `<p class="no-shows">${t('live.none')}</p>`;
       return;
@@ -419,10 +419,10 @@ async function loadContent() {
       const sid = s._linkId;
       const gallery = (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, credit: p.credit || '', id: sid + '-photo-' + (pi + 1) }));
       const gdata = encGallery(gallery);
-      gallery.forEach((g, gi) => registerPhotoLink(g.id, gdata, gi));
+      if (withIds) gallery.forEach((g, gi) => registerPhotoLink(g.id, gdata, gi));
       const photoCircles = (s.photos || []).map((p, pi) => `<div class="show-photo" onclick="openGallery('${gdata}', ${pi})"><img src="${p.thumb}" alt="${s.venue} ${pi+1}" loading="lazy"></div>`).join('');
       return `
-      <div class="show-item" id="${sid}">
+      <div class="show-item"${withIds ? ` id="${sid}"` : ''}>
         <div class="show-date">${formatDate(s.date)}</div>
         <div class="show-info">
           <div class="show-venue-row">
@@ -442,7 +442,9 @@ async function loadContent() {
   // Stable deep-link id per show: show-<date>-<venue>
   allShows.forEach(s => { s._linkId = uniqueLinkId('show-' + s.date + '-' + slugify(s.venue)); });
 
-  // Upcoming show photos — large images at top of Live section
+  // Upcoming shows section at the top: large flyers/photos + list. Hidden when nothing is coming up.
+  const upcomingSec = document.getElementById('upcoming');
+  if (upcomingSec && !upcomingShows.length) upcomingSec.style.display = 'none';
   const upcomingPhotos = upcomingShows.flatMap(s => (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, thumb: p.thumb || p.full, show: s.venue + ', ' + s.city, credit: p.credit || '', id: s._linkId + '-photo-' + (pi + 1) })));
   const upcomingPhotosEl = document.getElementById('upcoming-show-photos');
   if (upcomingPhotosEl && upcomingPhotos.length) {
@@ -452,7 +454,8 @@ async function loadContent() {
     }</div>`;
   }
 
-  renderShows(upcomingShows, 'shows-upcoming');
+  renderShows(upcomingShows, 'shows-upcoming-top');       // top section: with deep-link ids
+  renderShows(upcomingShows, 'shows-upcoming', false);    // Live section at the bottom: all shows again
   renderShows(pastShows, 'shows-past');
 
   // Activate show item closest to screen center on scroll (touch devices only)

@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://bandcamp.com" />
   <link rel="preconnect" href="https://www.youtube-nocookie.com" />
   <link rel="dns-prefetch" href="https://i.ytimg.com" />
-  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="style.css?v=28" />
   <style>
     :root {
       --text: #8252fe;
@@ -94,11 +94,11 @@
       <ul class="nav-links">
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#releases" data-i18n="nav.releases">Releases</a></li>
+        <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
         <li><a href="#merch" id="nav-shop" data-i18n="nav.shop">Merch</a></li>
         <li><a href="#photos" data-i18n="nav.photos">Photos</a></li>
-        <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
-        <li><a href="#live" data-i18n="nav.live">Live</a></li>
         <li><a href="#rider" data-i18n="nav.rider">Rider</a></li>
+        <li><a href="#live" data-i18n="nav.live">Live</a></li>
         <li><a href="#media" data-i18n="nav.media">Media</a></li>
         <li><a href="#imprint" data-i18n="nav.imprint">Imprint</a></li>
       </ul>
@@ -150,6 +150,15 @@
 
   <!-- UPCOMING SHOWS STRIP -->
   <div id="hero-upcoming-shows"></div>
+
+  <!-- UPCOMING SHOWS (top): flyers/photos + list -->
+  <section id="upcoming" class="section">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="sec.upcoming">Upcoming</h2>
+      <div id="upcoming-show-photos"></div>
+      <div id="shows-upcoming-top" class="shows-list"></div>
+    </div>
+  </section>
 
   <!-- ABOUT -->
   <section id="about" class="section">
@@ -215,7 +224,6 @@
   <section id="live" class="section">
     <div class="container">
       <h2 class="section-title reveal" data-i18n="sec.live">Live</h2>
-      <div id="upcoming-show-photos"></div>
       <div class="shows-sub-heading reveal" data-i18n="live.upcoming">Upcoming</div>
       <div id="shows-upcoming" class="shows-list"></div>
       <div class="shows-sub-heading shows-sub-heading-past reveal" data-i18n="live.past">Past</div>
@@ -415,8 +423,8 @@
 
   <div id="share-toast" class="share-toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=6"></script>
-  <script src="script.js?v=28"></script>
+  <script src="i18n.js?v=7"></script>
+  <script src="script.js?v=29"></script>
   <script src="stats.js?v=1" defer></script>
 </body>
 </html>
