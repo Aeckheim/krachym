@@ -382,7 +382,7 @@ async function loadContent() {
     return `
     <div class="video-card" id="${vid}">
       <div class="video-wrapper">
-        <iframe src="https://www.youtube.com/embed/${v.youtube_id}"
+        <iframe src="https://www.youtube-nocookie.com/embed/${v.youtube_id}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen loading="lazy"></iframe>
       </div>
