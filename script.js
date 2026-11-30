@@ -176,7 +176,7 @@ async function loadContent() {
     // → sections alternate between hiding circles, showing them, and going behind everything
     // All movable sections, in their default order. section_order (dashboard) decides the
     // order; sections missing there are slotted in after their default predecessor.
-    const ALL_SECTIONS = ['upcoming', 'about', 'releases', 'videos', 'merch', 'photos', 'rider', 'live', 'media'];
+    const ALL_SECTIONS = ['about', 'releases', 'videos', 'merch', 'photos', 'rider', 'live', 'media'];
     const sectionOrder = (c.meta.section_order && c.meta.section_order.length)
       ? c.meta.section_order.filter(id => ALL_SECTIONS.includes(id))
       : ALL_SECTIONS.slice();
@@ -286,14 +286,25 @@ async function loadContent() {
   if (upcomingEl && upcoming.length) {
     upcomingEl.innerHTML = `
       <div class="hero-shows-strip" style="${c.meta.nav_bg ? `background:${c.meta.nav_bg};` : ''}${c.meta.nav_color ? `color:${c.meta.nav_color};` : ''}">
-        <span class="hero-shows-label">${t('strip.label')}</span>
-        ${upcoming.map(s => `
-          <a href="#show-${s.date}-${slugify(s.venue)}" class="hero-show-item">
-            <span class="hero-show-date">${formatDate(s.date)}</span>
-            <span class="hero-show-sep">—</span>
-            <span class="hero-show-venue">${s.venue}, ${s.city}</span>
-          </a>
-        `).join('')}
+        ${upcoming.map(s => {
+          // Flyers: small thumbnail, big preview on mouse hover, tap/click opens the lightbox
+          const sid = 'show-' + s.date + '-' + slugify(s.venue);
+          const gallery = (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, credit: p.credit || '', id: sid + '-photo-' + (pi + 1) }));
+          const gdata = encGallery(gallery);
+          const flyers = (s.photos || []).map((p, pi) => `
+            <button type="button" class="strip-flyer" onclick="openGallery('${gdata}', ${pi})" aria-label="Flyer ${s.venue}">
+              <img class="strip-flyer-thumb" src="${p.thumb || p.full}" alt="" loading="lazy">
+              <img class="strip-flyer-big" src="${p.full || p.thumb}" alt="" loading="lazy">
+            </button>`).join('');
+          return `
+          <div class="hero-show-row">
+            <a href="#${sid}" class="hero-show-item">
+              <span class="hero-show-date">${formatDate(s.date)}</span>
+              <span class="hero-show-sep">—</span>
+              <span class="hero-show-venue">${s.venue}, ${s.city}</span>
+            </a>${flyers}
+          </div>`;
+        }).join('')}
       </div>
     `;
   }
@@ -441,17 +452,6 @@ async function loadContent() {
   allShows.forEach(s => { s._linkId = uniqueLinkId('show-' + s.date + '-' + slugify(s.venue)); });
 
   // Upcoming shows section at the top: large flyers/photos + list. Hidden when nothing is coming up.
-  const upcomingPhotos = upcomingShows.flatMap(s => (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, thumb: p.thumb || p.full, show: s.venue + ', ' + s.city, credit: p.credit || '', id: s._linkId + '-photo-' + (pi + 1) })));
-  const upcomingPhotosEl = document.getElementById('upcoming-show-photos');
-  if (upcomingPhotosEl && upcomingPhotos.length) {
-    const gdata = encGallery(upcomingPhotos.map(p => ({ src: p.src, credit: p.credit, id: p.id })));
-    upcomingPhotosEl.innerHTML = `<div class="upcoming-photos-grid reveal">${
-      upcomingPhotos.map((p, i) => `<img src="${p.src}" alt="${p.show}" loading="lazy" onclick="openGallery('${gdata}', ${i})" title="${p.show}" />`).join('')
-    }</div>`;
-  }
-  const upcomingSec = document.getElementById('upcoming');
-  if (upcomingSec && !upcomingPhotos.length) upcomingSec.style.display = 'none';
-
   renderShows(upcomingShows, 'shows-upcoming');
   renderShows(pastShows, 'shows-past');
 

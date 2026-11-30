@@ -1916,24 +1916,49 @@ html[lang="ja"] #releases .section-title { font-size: calc(clamp(1.5rem, 4vw, 2.
 .privacy-text a, .cookie-body a { color: inherit; text-decoration: underline; }
 .footer-privacy { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: lowercase; color: inherit; opacity: 0.7; text-decoration: underline; }
 
-/* Upcoming flyers right under the strip — same purple, compact, no heading */
-.upcoming-flyers { background: #8252fe; color: #f5f500; padding: 0 0 1.25rem; }
-.upcoming-flyers .upcoming-photos-grid { margin: 0; }
-.hero-shows-strip { gap: 0.2rem 1.5rem; }
-
-/* Privacy: only a small line, the text opens on click */
-#privacy { padding: 1.5rem 0; }
-.privacy-details > summary { cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: lowercase; opacity: 0.75; }
-.privacy-details > summary::-webkit-details-marker { display: none; }
-.privacy-details > summary::before { content: '▸ '; }
-.privacy-details[open] > summary::before { content: '▾ '; }
-.privacy-details > summary:hover { opacity: 1; text-decoration: underline; }
-.privacy-details .privacy-text { font-size: 0.75rem; max-width: 46em; margin-top: 0.5rem; }
-.privacy-details .privacy-text h3 { font-size: 0.7rem; margin-top: 1.2rem; }
-/* strip text lines up with the page content; flyers stay small */
-.hero-shows-strip { padding-left: max(2rem, calc((100% - var(--max-w)) / 2 + 2rem)); padding-right: max(2rem, calc((100% - var(--max-w)) / 2 + 2rem)); }
-.upcoming-flyers .upcoming-photos-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 200px)); }
+/* Upcoming strip: one line per concert, grows with every new show */
+.hero-shows-strip {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+  padding-left: max(2rem, calc((100% - var(--max-w)) / 2 + 2rem));
+  padding-right: max(2rem, calc((100% - var(--max-w)) / 2 + 2rem));
+  font-size: 0.95rem;
+}
+.hero-show-item { gap: 0.75rem; padding: 0.1rem 0; }
+.hero-show-date { min-width: 8.5em; }
+html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 @media (max-width: 640px) {
-  .hero-shows-strip { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .upcoming-flyers .upcoming-photos-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 160px)); }
+  .hero-shows-strip { padding-left: 1.25rem; padding-right: 1.25rem; font-size: 0.85rem; }
+  .hero-show-item { flex-wrap: wrap; gap: 0 0.5rem; }
+  .hero-show-date { min-width: 0; }
+  .hero-show-sep { display: none; }
+}
+
+/* Flyer thumbnails in the strip: small; big preview on hover (mouse), tap/click → lightbox */
+.hero-shows-strip { position: relative; z-index: 400; }
+.hero-show-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.strip-flyer {
+  position: relative;
+  background: none; border: 0; padding: 0; cursor: zoom-in; line-height: 0;
+}
+.strip-flyer-thumb {
+  width: 30px; height: 30px; object-fit: cover; display: block;
+  border: 1px solid rgba(245,245,0,0.5);
+}
+.strip-flyer-big { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .strip-flyer-big {
+    position: absolute; left: 0; top: calc(100% + 6px);
+    width: 260px; height: auto; max-width: none;
+    border: 2px solid #f5f500; box-shadow: 8px 8px 0 rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+  .strip-flyer:hover .strip-flyer-big,
+  .strip-flyer:focus-visible .strip-flyer-big { display: block; }
+}
+@media (max-width: 640px) {
+  .strip-flyer-thumb { width: 34px; height: 34px; }
 }

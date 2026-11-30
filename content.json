@@ -718,7 +718,6 @@
     "font": "sans",
     "heading_scale": "xlarge",
     "section_order": [
-      "upcoming",
       "about",
       "releases",
       "videos",
@@ -747,10 +746,6 @@
       },
       "live": {
         "bg": "#f40006",
-        "color": "#f5f500"
-      },
-      "upcoming": {
-        "bg": "#8252fe",
         "color": "#f5f500"
       }
     },
