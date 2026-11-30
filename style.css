@@ -1896,3 +1896,22 @@ html[lang="ja"] #releases .section-title { font-size: calc(clamp(1.5rem, 4vw, 2.
 .embed-remember input { accent-color: #f5f500; width: 15px; height: 15px; }
 .embed-note { font-size: 0.7rem; line-height: 1.5; opacity: 0.75; max-width: 34em; margin: 0; }
 .embed-direct { font-size: 0.75rem; font-weight: 700; text-decoration: underline; color: inherit; }
+
+/* Merch (exe widget) */
+#merch { color: #f5f500; }
+#merch .section-title { color: #f5f500; }
+.merch-widget { min-height: 200px; }
+.merch-note { margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; opacity: 0.7; }
+
+/* Contact form hint (Japanese only) */
+.form-hint { font-size: 0.75rem; opacity: 0.8; margin: 0; }
+
+/* Privacy text */
+#privacy { color: #f5f500; }
+#privacy .section-title { color: #f5f500; font-size: calc(clamp(1.6rem, 4vw, 2.6rem) * var(--heading-scale, 1)); }
+.privacy-text { font-family: var(--font-body); font-size: 0.85rem; line-height: 1.65; }
+.privacy-text h3 { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 1.8rem 0 0.5rem; }
+.privacy-text h3::before { content: '// '; color: var(--red); }
+.privacy-text p { margin: 0 0 0.7rem; }
+.privacy-text a, .cookie-body a { color: inherit; text-decoration: underline; }
+.footer-privacy { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: lowercase; color: inherit; opacity: 0.7; text-decoration: underline; }

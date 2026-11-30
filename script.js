@@ -15,7 +15,7 @@ function darken(hex, amt) { return lighten(hex, -amt); }
 
 function formatDate(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
-  if (LANG === 'ja') return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  if (LANG === 'ja') return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`;
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 
@@ -33,7 +33,7 @@ function socialIcon(platform) {
 // Every section, photo, release, video and show gets its own URL
 // (krachym.de/#rider, #bio, #photo-3, #show-2025-11-22-tschoch …)
 // so single parts of the page can be sent around directly.
-const LINK_ALIASES = { bio: 'about', 'stage-rider': 'rider', techrider: 'rider', contact: 'imprint', shows: 'live', music: 'releases' };
+const LINK_ALIASES = { bio: 'about', 'stage-rider': 'rider', techrider: 'rider', contact: 'imprint', datenschutz: 'privacy', 'privacy-policy': 'privacy', shows: 'live', music: 'releases', shop: 'merch', shirt: 'merch' };
 const _photoLinks = {};
 const _usedLinkIds = new Set();
 
@@ -184,6 +184,9 @@ async function loadContent() {
         const el = document.getElementById(id);
         if (el) anchor.before(el);
       });
+      // Merch always follows the releases
+      const merch = document.getElementById('merch'), rel = document.getElementById('releases');
+      if (merch && rel) rel.after(merch);
       // Sections outside section_order (rider, media) always sit right above the imprint
       ['rider', 'media'].forEach(id => {
         const el = document.getElementById(id);
@@ -261,7 +264,7 @@ async function loadContent() {
       });
     }
     document.title = c.meta.title || c.artist.name;
-    document.getElementById('meta-description').content = c.meta.description || '';
+    document.getElementById('meta-description').content = LANG === 'ja' ? t('meta.description') : (c.meta.description || '');
   }
 
   // Artist name
@@ -319,8 +322,8 @@ async function loadContent() {
   document.getElementById('social-links').innerHTML = socialHTML;
   document.getElementById('footer-social').innerHTML = socialHTML;
 
-  // Shop link
-  document.getElementById('nav-shop').href = 'https://www.exe.ist/artists/krachym';
+  // Merch: shop widget by exe.network — script only loads when the section comes near
+  initMerchWidget();
 
   // Photos
   const photoGrid = document.getElementById('photos-grid');
@@ -426,7 +429,7 @@ async function loadContent() {
             <span class="show-venue-text">${s.venue}${s.note ? ' <span class="show-note">' + s.note + '</span>' : ''}</span>
             ${photoCircles}
           </div>
-          <div class="show-city">${s.city}${s.country ? ', ' + s.country : ''}</div>
+          <div class="show-city">${s.city}${s.country ? ', ' + (LANG === 'ja' && I18N.ja['country.' + s.country] ? I18N.ja['country.' + s.country] : s.country) : ''}</div>
         </div>
         <div class="show-tickets">
           ${s.tickets ? `<a href="${s.tickets}" target="_blank" rel="noopener">${t('live.tickets')}</a>` : ''}
@@ -486,7 +489,7 @@ async function loadContent() {
     .filter(s => new Date(s.date + 'T00:00:00') >= today)
     .sort((a, b) => new Date(a.date) - new Date(b.date))[0];
   if (nextGig) {
-    const gigText = `${t('marquee.next')} ${formatDate(nextGig.date)} — ${nextGig.venue}, ${nextGig.city}`;
+    const gigText = `${t('marquee.next')}${LANG === 'ja' ? '' : ' '}${formatDate(nextGig.date)} — ${nextGig.venue}, ${nextGig.city}`;
     const gigSpan = `<span class="sep"> ★ </span><span class="marquee-gig">${gigText}</span>`;
     const track = document.getElementById('marquee-track');
     const name2 = document.getElementById('marquee-name2');
@@ -508,6 +511,7 @@ async function loadContent() {
       <input type="text" name="name" placeholder="${t('form.name')}" required>
       <input type="email" name="from" placeholder="${t('form.email')}" required>
       <textarea name="message" placeholder="${t('form.message')}" rows="4" required></textarea>
+      ${t('form.hint') ? `<p class="form-hint">${t('form.hint')}</p>` : ''}
       <button type="submit">${t('form.send')}</button>
     </form>
   `;
@@ -679,6 +683,21 @@ function sendContactForm(e, toEmail) {
   const subject = encodeURIComponent(t('mail.subject', { name }));
   const body = encodeURIComponent(`${t('mail.from')}: ${name} <${from}>\n\n${msg}`);
   window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+}
+
+function initMerchWidget() {
+  const box = document.getElementById('merch-widget');
+  if (!box) return;
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    const sc = document.createElement('script');
+    sc.src = 'https://widget.exe.network/widget.js'; sc.async = true;
+    document.body.appendChild(sc);
+  };
+  if (location.hash === '#merch' || !('IntersectionObserver' in window)) return load();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
+  io.observe(box);
 }
 
 // Bandcamp player only loads after a click (it brings Google Analytics along).

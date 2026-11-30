@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://bandcamp.com" />
   <link rel="preconnect" href="https://www.youtube-nocookie.com" />
   <link rel="dns-prefetch" href="https://i.ytimg.com" />
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=27" />
   <style>
     :root {
       --text: #8252fe;
@@ -94,13 +94,13 @@
       <ul class="nav-links">
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#releases" data-i18n="nav.releases">Releases</a></li>
+        <li><a href="#merch" id="nav-shop" data-i18n="nav.shop">Merch</a></li>
         <li><a href="#photos" data-i18n="nav.photos">Photos</a></li>
         <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
         <li><a href="#live" data-i18n="nav.live">Live</a></li>
         <li><a href="#rider" data-i18n="nav.rider">Rider</a></li>
         <li><a href="#media" data-i18n="nav.media">Media</a></li>
         <li><a href="#imprint" data-i18n="nav.imprint">Imprint</a></li>
-        <li><a href="#" id="nav-shop" target="_blank" rel="noopener" data-i18n="nav.shop">Shop ↗</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
         <button type="button" data-lang="en" onclick="setLang('en')" lang="en">EN</button><span class="lang-sep" aria-hidden="true">/</span><button type="button" data-lang="ja" onclick="setLang('ja')" lang="ja">日本語</button>
@@ -171,6 +171,22 @@
     <div class="container">
       <h2 class="section-title reveal" data-i18n="sec.releases">Releases</h2>
       <div class="releases-grid" id="releases-grid"></div>
+    </div>
+  </section>
+
+  <!-- MERCH (shop widget by exe.network, script is loaded when the section comes near) -->
+  <section id="merch" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="sec.merch">Merch</h2>
+      <div id="merch-widget" class="merch-widget"
+           data-exe-shop="krachym"
+           data-exe-layout="grid"
+           data-exe-font="space-grotesk"
+           data-exe-text="#f5f500"
+           data-exe-accent="#f5f500"
+           data-exe-radius="0"
+           data-exe-columns="3"></div>
+      <p class="merch-note" data-i18n="merch.note">shop + shipping by exe.network, Leipzig</p>
     </div>
   </section>
 
@@ -259,63 +275,63 @@
         <figure class="media-tile media-tile-logo" id="media-logo">
           <div class="media-img"><img src="media/krachym-logo-preview.png" alt="krachym logo" width="1400" height="714" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">logo <small>png · transparent · 8382×4277</small></span>
+            <span class="media-name">logo <small>png · <span data-i18n="media.transparent">transparent</span> · 8382×4277</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-logo.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-logo')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-1">
           <div class="media-img"><img src="media/krachym-ascii-1.png" alt="krachym ascii logo 1" width="2604" height="320" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #1 <small>png · transparent · 2604×320</small></span>
+            <span class="media-name">ascii #1 <small>png · <span data-i18n="media.transparent">transparent</span> · 2604×320</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-1.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-1')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-2">
           <div class="media-img"><img src="media/krachym-ascii-2.png" alt="krachym ascii logo 2" width="3376" height="664" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #2 <small>png · transparent · 3376×664</small></span>
+            <span class="media-name">ascii #2 <small>png · <span data-i18n="media.transparent">transparent</span> · 3376×664</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-2.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-2')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-3">
           <div class="media-img"><img src="media/krachym-ascii-3.png" alt="krachym ascii logo 3" width="2724" height="600" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #3 <small>png · transparent · 2724×600</small></span>
+            <span class="media-name">ascii #3 <small>png · <span data-i18n="media.transparent">transparent</span> · 2724×600</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-3.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-3')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-4">
           <div class="media-img"><img src="media/krachym-ascii-4.png" alt="krachym ascii logo 4" width="4348" height="808" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #4 <small>png · transparent · 4348×808</small></span>
+            <span class="media-name">ascii #4 <small>png · <span data-i18n="media.transparent">transparent</span> · 4348×808</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-4.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-4')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-5">
           <div class="media-img"><img src="media/krachym-ascii-5.png" alt="krachym ascii logo 5" width="3872" height="480" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #5 <small>png · transparent · 3872×480</small></span>
+            <span class="media-name">ascii #5 <small>png · <span data-i18n="media.transparent">transparent</span> · 3872×480</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-5.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-5')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-6">
           <div class="media-img"><img src="media/krachym-ascii-6.png" alt="krachym ascii logo 6" width="2612" height="920" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #6 <small>png · transparent · 2612×920</small></span>
+            <span class="media-name">ascii #6 <small>png · <span data-i18n="media.transparent">transparent</span> · 2612×920</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-6.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-6')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-7">
           <div class="media-img"><img src="media/krachym-ascii-7.png" alt="krachym ascii logo 7" width="2056" height="904" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #7 <small>png · transparent · 2056×904</small></span>
+            <span class="media-name">ascii #7 <small>png · <span data-i18n="media.transparent">transparent</span> · 2056×904</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-7.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-7')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
         <figure class="media-tile media-tile-ascii" id="media-ascii-8">
           <div class="media-img"><img src="media/krachym-ascii-8.png" alt="krachym ascii logo 8" width="2560" height="720" loading="lazy" /></div>
           <figcaption class="media-cap">
-            <span class="media-name">ascii #8 <small>png · transparent · 2560×720</small></span>
+            <span class="media-name">ascii #8 <small>png · <span data-i18n="media.transparent">transparent</span> · 2560×720</small></span>
             <span class="media-actions"><a class="media-dl" href="media/krachym-ascii-8.png" download>&darr; png</a><button type="button" class="share-link" onclick="shareLink('media-ascii-8')" aria-label="Copy link" title="Copy link" data-i18n-aria="link.aria" data-i18n-title="link.title">&#128279; <span data-i18n="link.btn">link</span></button></span>
           </figcaption>
         </figure>
@@ -331,11 +347,20 @@
     </div>
   </section>
 
+  <!-- PRIVACY -->
+  <section id="privacy" class="section section-alt">
+    <div class="container imprint-container">
+      <h2 class="section-title reveal" data-i18n="sec.privacy">Privacy</h2>
+      <div id="privacy-content" class="privacy-text" data-i18n-html="privacy.body"></div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <p id="footer-name"></p>
       <div class="social-links" id="footer-social"></div>
+      <a href="#privacy" class="footer-privacy" data-i18n="footer.privacy">privacy</a>
     </div>
   </footer>
 
@@ -371,7 +396,7 @@
     <img src="images/cookie.png" width="56" height="56" alt="cookie" class="cookie-gif" />
     <div class="cookie-text">
       <p class="cookie-title">// cookies!</p>
-      <p class="cookie-body" data-i18n-html="cookie.body">this site uses no tracking cookies.<br>only technically necessary data.</p>
+      <p class="cookie-body" data-i18n-html="cookie.body">no cookies here. just anonymous visitor stats without cookies.<br><a href="#privacy">privacy</a></p>
     </div>
     <button id="cookie-accept" class="cookie-btn">[ ok ]</button>
   </div>
@@ -390,7 +415,8 @@
 
   <div id="share-toast" class="share-toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=2"></script>
-  <script src="script.js?v=25"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="script.js?v=28"></script>
+  <script src="stats.js?v=1" defer></script>
 </body>
 </html>
