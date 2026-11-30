@@ -1920,3 +1920,13 @@ html[lang="ja"] #releases .section-title { font-size: calc(clamp(1.5rem, 4vw, 2.
 #upcoming { color: #f5f500; }
 #upcoming .section-title { color: #f5f500; }
 #upcoming .upcoming-photos-grid { margin-bottom: 2rem; }
+
+/* Privacy: only a small line, the text opens on click */
+#privacy { padding: 1.5rem 0; }
+.privacy-details > summary { cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: lowercase; opacity: 0.75; }
+.privacy-details > summary::-webkit-details-marker { display: none; }
+.privacy-details > summary::before { content: '▸ '; }
+.privacy-details[open] > summary::before { content: '▾ '; }
+.privacy-details > summary:hover { opacity: 1; text-decoration: underline; }
+.privacy-details .privacy-text { font-size: 0.75rem; max-width: 46em; margin-top: 0.5rem; }
+.privacy-details .privacy-text h3 { font-size: 0.7rem; margin-top: 1.2rem; }
