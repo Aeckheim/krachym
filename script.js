@@ -281,21 +281,19 @@ async function loadContent() {
   const upcoming = (c.shows && c.shows.upcoming || [])
     .filter(s => new Date(s.date + 'T00:00:00') >= todayDate)
     .sort((a, b) => new Date(a.date) - new Date(b.date));
+  // All upcoming shows in the slim strip (each links to its entry in the Live list)
   const upcomingEl = document.getElementById('hero-upcoming-shows');
   if (upcomingEl && upcoming.length) {
-    const preview = upcoming.slice(0, 2);
-    const hasMore = upcoming.length > 2;
     upcomingEl.innerHTML = `
       <div class="hero-shows-strip" style="${c.meta.nav_bg ? `background:${c.meta.nav_bg};` : ''}${c.meta.nav_color ? `color:${c.meta.nav_color};` : ''}">
         <span class="hero-shows-label">${t('strip.label')}</span>
-        ${preview.map(s => `
-          <a href="#upcoming" class="hero-show-item">
+        ${upcoming.map(s => `
+          <a href="#show-${s.date}-${slugify(s.venue)}" class="hero-show-item">
             <span class="hero-show-date">${formatDate(s.date)}</span>
             <span class="hero-show-sep">—</span>
             <span class="hero-show-venue">${s.venue}, ${s.city}</span>
           </a>
         `).join('')}
-        ${hasMore ? `<a href="#upcoming" class="hero-shows-more">${t('strip.more', { n: upcoming.length - 2 })}</a>` : ''}
       </div>
     `;
   }
@@ -443,8 +441,6 @@ async function loadContent() {
   allShows.forEach(s => { s._linkId = uniqueLinkId('show-' + s.date + '-' + slugify(s.venue)); });
 
   // Upcoming shows section at the top: large flyers/photos + list. Hidden when nothing is coming up.
-  const upcomingSec = document.getElementById('upcoming');
-  if (upcomingSec && !upcomingShows.length) upcomingSec.style.display = 'none';
   const upcomingPhotos = upcomingShows.flatMap(s => (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, thumb: p.thumb || p.full, show: s.venue + ', ' + s.city, credit: p.credit || '', id: s._linkId + '-photo-' + (pi + 1) })));
   const upcomingPhotosEl = document.getElementById('upcoming-show-photos');
   if (upcomingPhotosEl && upcomingPhotos.length) {
@@ -453,9 +449,10 @@ async function loadContent() {
       upcomingPhotos.map((p, i) => `<img src="${p.src}" alt="${p.show}" loading="lazy" onclick="openGallery('${gdata}', ${i})" title="${p.show}" />`).join('')
     }</div>`;
   }
+  const upcomingSec = document.getElementById('upcoming');
+  if (upcomingSec && !upcomingPhotos.length) upcomingSec.style.display = 'none';
 
-  renderShows(upcomingShows, 'shows-upcoming-top');       // top section: with deep-link ids
-  renderShows(upcomingShows, 'shows-upcoming', false);    // Live section at the bottom: all shows again
+  renderShows(upcomingShows, 'shows-upcoming');
   renderShows(pastShows, 'shows-past');
 
   // Activate show item closest to screen center on scroll (touch devices only)
