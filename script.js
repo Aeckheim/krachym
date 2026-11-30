@@ -15,6 +15,7 @@ function darken(hex, amt) { return lighten(hex, -amt); }
 
 function formatDate(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
+  if (LANG === 'ja') return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 
@@ -66,8 +67,8 @@ function setHash(id) {
   history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
 }
 
-function shareButton(id, what) {
-  return `<button type="button" class="share-link" onclick="event.preventDefault();event.stopPropagation();shareLink('${id}')" aria-label="Link zu ${what || 'Abschnitt'} kopieren" title="Link kopieren">&#128279; link</button>`;
+function shareButton(id) {
+  return `<button type="button" class="share-link" onclick="event.preventDefault();event.stopPropagation();shareLink('${id}')" aria-label="${t('link.aria')}" title="${t('link.title')}">&#128279; ${t('link.btn')}</button>`;
 }
 
 let _toastTimer;
@@ -89,9 +90,9 @@ async function shareLink(id) {
   }
   try {
     await navigator.clipboard.writeText(url);
-    showToast('link kopiert: ' + url.replace(/^https?:\/\//, ''));
+    showToast(t('toast.copied') + url.replace(/^https?:\/\//, ''));
   } catch (e) {
-    window.prompt('Link kopieren:', url);
+    window.prompt(t('prompt.copy'), url);
   }
 }
 
@@ -123,7 +124,7 @@ function initDeepLinks() {
   document.querySelectorAll('section[id] .section-title').forEach(h => {
     const sec = h.closest('section[id]');
     if (h.querySelector('.share-link')) return;
-    h.insertAdjacentHTML('beforeend', shareButton(sec.id === 'about' ? 'bio' : sec.id, 'diesem Abschnitt'));
+    h.insertAdjacentHTML('beforeend', shareButton(sec.id === 'about' ? 'bio' : sec.id));
   });
   // Keep the address bar in sync when the rider is opened
   const rider = document.getElementById('rider-details');
@@ -145,6 +146,7 @@ function initDeepLinks() {
 }
 
 async function loadContent() {
+  applyStaticI18n();
   const res = await fetch('content.json');
   const c = await res.json();
 
@@ -268,10 +270,10 @@ async function loadContent() {
   document.getElementById('nav-name').textContent = name.toLowerCase();
   document.getElementById('hero-name').textContent = name.toLowerCase();
   document.getElementById('footer-name').textContent = name.toLowerCase();
-  document.getElementById('hero-tagline').textContent = c.artist.tagline;
+  document.getElementById('hero-tagline').textContent = tc(c.artist.tagline);
   updateGlitch(name);
   updateMarquee(name);
-  document.getElementById('about-text').textContent = c.artist.about;
+  document.getElementById('about-text').textContent = tc(c.artist.about);
 
   // Upcoming shows strip after hero
   const todayDate = new Date(); todayDate.setHours(0,0,0,0);
@@ -284,7 +286,7 @@ async function loadContent() {
     const hasMore = upcoming.length > 2;
     upcomingEl.innerHTML = `
       <div class="hero-shows-strip" style="${c.meta.nav_bg ? `background:${c.meta.nav_bg};` : ''}${c.meta.nav_color ? `color:${c.meta.nav_color};` : ''}">
-        <span class="hero-shows-label">upcoming</span>
+        <span class="hero-shows-label">${t('strip.label')}</span>
         ${preview.map(s => `
           <a href="#live" class="hero-show-item">
             <span class="hero-show-date">${formatDate(s.date)}</span>
@@ -292,7 +294,7 @@ async function loadContent() {
             <span class="hero-show-venue">${s.venue}, ${s.city}</span>
           </a>
         `).join('')}
-        ${hasMore ? `<a href="#live" class="hero-shows-more">+${upcoming.length - 2} more →</a>` : ''}
+        ${hasMore ? `<a href="#live" class="hero-shows-more">${t('strip.more', { n: upcoming.length - 2 })}</a>` : ''}
       </div>
     `;
   }
@@ -303,10 +305,10 @@ async function loadContent() {
     photoEl.src = c.artist.photo;
     photoEl.alt = c.artist.name;
     photoEl.onerror = () => {
-      photoEl.parentElement.innerHTML = `<div class="about-photo-placeholder">No photo yet</div>`;
+      photoEl.parentElement.innerHTML = `<div class="about-photo-placeholder">${t('photo.none')}</div>`;
     };
   } else {
-    photoEl.parentElement.innerHTML = `<div class="about-photo-placeholder">No photo yet</div>`;
+    photoEl.parentElement.innerHTML = `<div class="about-photo-placeholder">${t('photo.none')}</div>`;
   }
 
   // Social links (hero + footer)
@@ -349,10 +351,10 @@ async function loadContent() {
           </a>
           <div class="release-detail reveal-right delay-1">
             <div class="release-title">${r.title}</div>
-            <div class="release-meta">${r.year}${r.type ? ' · ' + r.type : ''}</div>
-            <p class="release-description">${r.description.replace(/\n/g, '<br>')}</p>
-            ${shareButton(rid, 'Release')}
-            ${r.bandcamp_embed_id ? `<div class="bandcamp-player"><iframe style="border:0;width:100%;height:330px" src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcamp_embed_id}/size=large/bgcol=8252fe/linkcol=f5f500/tracklist=true/artwork=small/" seamless></iframe></div>` : (r.link ? `<a class="release-listen-btn" href="${r.link}" target="_blank" rel="noopener">Listen on Bandcamp ↗</a>` : '')}
+            <div class="release-meta">${r.year}${r.type ? ' · ' + tc(r.type) : ''}</div>
+            <p class="release-description">${tc(r.description).replace(/\n/g, '<br>')}</p>
+            ${shareButton(rid)}
+            ${r.bandcamp_embed_id ? `<div class="bandcamp-player"><iframe style="border:0;width:100%;height:330px" src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcamp_embed_id}/size=large/bgcol=8252fe/linkcol=f5f500/tracklist=true/artwork=small/" seamless></iframe></div>` : (r.link ? `<a class="release-listen-btn" href="${r.link}" target="_blank" rel="noopener">${t('release.listen')}</a>` : '')}
           </div>
         </div>
       `;
@@ -367,7 +369,7 @@ async function loadContent() {
         </div>
         <div class="release-info">
           <div class="release-title">${r.title}</div>
-          <div class="release-meta">${r.year}${r.type ? ' · ' + r.type : ''}</div>
+          <div class="release-meta">${r.year}${r.type ? ' · ' + tc(r.type) : ''}</div>
         </div>
       </a>
     `;
@@ -386,7 +388,7 @@ async function loadContent() {
       </div>
       <div class="video-title-row">
         <p class="video-title">${v.title}</p>
-        ${shareButton(vid, 'Video')}
+        ${shareButton(vid)}
       </div>
     </div>
   `;
@@ -405,7 +407,7 @@ async function loadContent() {
   function renderShows(shows, containerId) {
     const el = document.getElementById(containerId);
     if (!shows || shows.length === 0) {
-      el.innerHTML = `<p class="no-shows">No shows listed.</p>`;
+      el.innerHTML = `<p class="no-shows">${t('live.none')}</p>`;
       return;
     }
     el.innerHTML = shows.map(s => {
@@ -425,8 +427,8 @@ async function loadContent() {
           <div class="show-city">${s.city}${s.country ? ', ' + s.country : ''}</div>
         </div>
         <div class="show-tickets">
-          ${s.tickets ? `<a href="${s.tickets}" target="_blank" rel="noopener">Tickets</a>` : ''}
-          ${shareButton(sid, 'Konzert')}
+          ${s.tickets ? `<a href="${s.tickets}" target="_blank" rel="noopener">${t('live.tickets')}</a>` : ''}
+          ${shareButton(sid)}
         </div>
       </div>
     `;
@@ -482,7 +484,7 @@ async function loadContent() {
     .filter(s => new Date(s.date + 'T00:00:00') >= today)
     .sort((a, b) => new Date(a.date) - new Date(b.date))[0];
   if (nextGig) {
-    const gigText = `next show: ${formatDate(nextGig.date)} — ${nextGig.venue}, ${nextGig.city}`;
+    const gigText = `${t('marquee.next')} ${formatDate(nextGig.date)} — ${nextGig.venue}, ${nextGig.city}`;
     const gigSpan = `<span class="sep"> ★ </span><span class="marquee-gig">${gigText}</span>`;
     const track = document.getElementById('marquee-track');
     const name2 = document.getElementById('marquee-name2');
@@ -498,13 +500,13 @@ async function loadContent() {
   const imp = c.imprint;
   document.getElementById('imprint-content').innerHTML = `
     <p>${imp.name}</p>
-    <p>${imp.address}</p>
+    <p>${tc(imp.address)}</p>
     ${imp.text ? `<p style="margin-top:1rem">${imp.text}</p>` : ''}
     <form class="contact-form" onsubmit="sendContactForm(event,'${imp.email}')">
-      <input type="text" name="name" placeholder="Name" required>
-      <input type="email" name="from" placeholder="Deine E-Mail" required>
-      <textarea name="message" placeholder="Nachricht" rows="4" required></textarea>
-      <button type="submit">Senden</button>
+      <input type="text" name="name" placeholder="${t('form.name')}" required>
+      <input type="email" name="from" placeholder="${t('form.email')}" required>
+      <textarea name="message" placeholder="${t('form.message')}" rows="4" required></textarea>
+      <button type="submit">${t('form.send')}</button>
     </form>
   `;
 }
@@ -672,8 +674,8 @@ function sendContactForm(e, toEmail) {
   const name = f.name.value;
   const from = f.from.value;
   const msg = f.message.value;
-  const subject = encodeURIComponent(`Kontakt von ${name}`);
-  const body = encodeURIComponent(`Von: ${name} <${from}>\n\n${msg}`);
+  const subject = encodeURIComponent(t('mail.subject', { name }));
+  const body = encodeURIComponent(`${t('mail.from')}: ${name} <${from}>\n\n${msg}`);
   window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
 }
 

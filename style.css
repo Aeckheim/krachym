@@ -1815,3 +1815,62 @@ body.no-blobs #blobs { display: none; }
   .lofi-obj { animation: none; }
   .lofi-face { filter: none !important; }
 }
+
+/* ── LANGUAGE SWITCH (EN / 日本語) ───────────────────────────── */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f5f500;
+  white-space: nowrap;
+}
+.lang-switch button {
+  background: none;
+  border: 1px solid transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0.3rem 0.45rem;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: background 0.08s steps(1, end), color 0.08s steps(1, end);
+}
+.lang-switch button:hover { opacity: 1; border-color: currentColor; }
+.lang-switch button.active { opacity: 1; background: #f5f500; color: var(--black); }
+.lang-switch .lang-sep { opacity: 0.4; }
+.nav-inner .nav-toggle { margin-left: 0.5rem; }
+@media (max-width: 640px) {
+  .nav-inner .nav-logo { margin-right: auto; }
+  .lang-switch { margin-left: 0; }
+}
+
+/* Japanese: brand fonts have no Japanese glyphs → system Japanese fonts take over per character */
+html[lang="ja"] {
+  --font-mono: 'Sporting Grotesque', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --font-body: 'Sporting Grotesque', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --font-pixel: 'Basteleur', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --font-display: 'Basteleur', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+}
+html[lang="ja"] body { line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+html[lang="ja"] #about-text { line-height: 1.9; }
+html[lang="ja"] .rider-summary-toggle::before { content: '[ + 開く ]'; }
+html[lang="ja"] .rider-box[open] .rider-summary-toggle::before { content: '[ – 閉じる ]'; }
+@media (max-width: 640px) {
+  html[lang="ja"] .rider-summary-toggle::before { content: '[+]'; }
+  html[lang="ja"] .rider-box[open] .rider-summary-toggle::before { content: '[–]'; }
+}
+/* Kana are wider than latin letters → slightly smaller headings so words don't break mid-word */
+html[lang="ja"] .section-title,
+html[lang="ja"] #releases .section-title { font-size: calc(clamp(1.5rem, 4vw, 2.8rem) * var(--heading-scale, 1)); letter-spacing: 0; }
+@media (max-width: 640px) {
+  html[lang="ja"] .section-title,
+  html[lang="ja"] #releases .section-title { font-size: 2rem; }
+}
+@media (max-width: 640px) {
+  .lang-switch { font-size: 0.68rem; }
+  .lang-switch button { padding: 0.3rem 0.35rem; }
+  .nav-inner .nav-toggle { color: #f5f500; border-color: rgba(245,245,0,0.5); flex-shrink: 0; }
+}
