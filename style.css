@@ -2038,37 +2038,7 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 /* Red accent bar on the right edge of the hero: hidden since the background video */
 .hero-accent-v { display: none; }
 
-/* ── SECTION DIVIDERS (zigzag / checkerboard / waves, built by script.js) ── */
-.sec-divider { position: relative; z-index: 310; height: 20px; pointer-events: none; margin: 0; }
-/* teeth of the upper colour point down */
-.sd-zigzag {
-  background:
-    linear-gradient(135deg, var(--top) 50%, transparent 0) 0 0 / 20px 20px repeat-x,
-    linear-gradient(-135deg, var(--top) 50%, transparent 0) 0 0 / 20px 20px repeat-x,
-    var(--bot);
-}
-/* teeth of the lower colour point up */
-.sd-zigzag-up {
-  background:
-    linear-gradient(45deg, var(--bot) 50%, transparent 0) 0 0 / 20px 20px repeat-x,
-    linear-gradient(-45deg, var(--bot) 50%, transparent 0) 0 0 / 20px 20px repeat-x,
-    var(--top);
-}
-/* two rows of squares */
-.sd-checker {
-  height: 24px;
-  background: conic-gradient(var(--top) 25%, var(--bot) 0 50%, var(--top) 0 75%, var(--bot) 0) 0 0 / 24px 24px;
-}
-/* half circles of the upper colour hang down */
-.sd-wave-down {
-  height: 14px;
-  background: radial-gradient(circle at 50% 0, var(--top) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x, var(--bot);
-}
-/* half circles of the lower colour bulge up */
-.sd-wave-up {
-  height: 14px;
-  background: radial-gradient(circle at 50% 100%, var(--bot) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x, var(--top);
-}
+/* ── SECTION EDGES: shapes are set by script.js (buildDividers) as CSS masks ── */
 
 /* Hero name like the stage rider title: hard black drop shadow + very thin black outline.
    The shadow sits on a wrapper (filter), so the name's own glow/neon animation keeps running. */

@@ -579,39 +579,111 @@ loadContent().then(() => {
   initDeepLinks();
 });
 
-// ── Section dividers ──
+// ── Section edges ──
 // Edges between the page blocks like in the booking mail: zigzag, checkerboard, waves, sometimes straight.
-// Colours are read from the two neighbouring blocks, so they follow every colour/order change.
-const DIVIDER_TYPES = ['zigzag', 'checker', 'wave-down', 'straight', 'zigzag-up', 'checker', 'wave-up'];
+// No extra strips: the block that lies on top (higher z-index) gets a shaped edge via CSS mask and
+// reaches a few pixels into its neighbour. So the block's own background, grain, gradients and
+// animations continue right into the teeth/waves. Shapes are SVG -> smooth, anti-aliased edges.
+const EDGE_TYPES = ['zigzag', 'checker', 'wave', 'straight', 'wave-in', 'zigzag', 'checker', 'wave'];
+let _edgeResize;
+window.addEventListener('resize', () => { clearTimeout(_edgeResize); _edgeResize = setTimeout(buildDividers, 250); });
+// Seeded random numbers: every edge looks irregular, but the same on every visit
+function edgeRng(seed) {
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const EDGE_H = { zigzag: 30, wave: 24, 'wave-in': 22, checker: 24 };
+// SVG for one edge over the full width W; filled area = part of the block inside the edge zone (height H).
+// Built for side 'top' (block below, reaching up); for 'bottom' it is mirrored vertically.
+function edgeSvg(type, side, W, seed) {
+  const H = EDGE_H[type], r = edgeRng(seed), rnd = (a, b) => a + r() * (b - a);
+  let d = '';
+  if (type === 'zigzag') {            // teeth of different width and length
+    d = `M0 ${H}`;
+    for (let x = 0; x < W;) {
+      const w = rnd(10, 46), h = rnd(H * 0.2, H);
+      d += `L${(x + w * rnd(0.3, 0.7)).toFixed(1)} ${(H - h).toFixed(1)}L${(x + w).toFixed(1)} ${H}`;
+      x += w;
+    }
+    d += `L${W} ${H}Z`;
+  } else if (type === 'wave') {       // bumps of different size bulge out
+    d = `M0 ${H}`;
+    for (let x = 0; x < W;) {
+      const w = rnd(18, 70), h = Math.min(H, w * rnd(0.25, 0.55)), k = H - h * 1.33;
+      d += `C${(x + w * 0.05).toFixed(1)} ${k.toFixed(1)} ${(x + w * 0.95).toFixed(1)} ${k.toFixed(1)} ${(x + w).toFixed(1)} ${H}`;
+      x += w;
+    }
+    d += `L${W} ${H}Z`;
+  } else if (type === 'wave-in') {    // the neighbour's bumps reach in
+    d = `M0 0`;
+    for (let x = 0; x < W;) {
+      const w = rnd(18, 70), h = Math.min(H, w * rnd(0.25, 0.55)), k = h * 1.33;
+      d += `C${(x + w * 0.05).toFixed(1)} ${k.toFixed(1)} ${(x + w * 0.95).toFixed(1)} ${k.toFixed(1)} ${(x + w).toFixed(1)} 0`;
+      x += w;
+    }
+    d += `L${W} 0L${W} ${H}L0 ${H}Z`;
+  } else if (type === 'checker') {    // two rows, columns of different width
+    const half = H / 2;
+    for (let x = 0, i = 0; x < W; i++) {
+      const w = rnd(9, 22);
+      d += `M${x.toFixed(1)} ${i % 2 ? 0 : half}h${w.toFixed(1)}v${half}h-${w.toFixed(1)}Z`;
+      x += w;
+    }
+  }
+  const flip = side === 'bottom' ? ` transform='matrix(1 0 0 -1 0 ${H})'` : '';
+  return [`<path${flip} d='${d}'/>`, W, H];
+}
+function edgeUrl(markup, w, h) {
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'>${markup}</svg>`)}")`;
+}
 function buildDividers() {
-  document.querySelectorAll('.sec-divider').forEach(d => d.remove());
+  const blocks = [document.getElementById('top'), document.querySelector('#hero-upcoming-shows .hero-shows-strip'),
+    ...document.querySelectorAll('body > section.section'), document.querySelector('footer.footer')]
+    .filter(el => el && el.offsetHeight > 0 && getComputedStyle(el).display !== 'none');
+  // reset from an earlier run (palette change)
+  blocks.forEach(el => {
+    ['mask', 'webkitMask', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom', 'borderTop', 'borderBottom'].forEach(k => el.style[k] = '');
+  });
+  const zOf = el => { const z = parseInt(getComputedStyle(el).zIndex, 10); return isNaN(z) ? 0 : z; };
+  const edges = new Map(); // el -> {top:[type], bottom:[type]}
   const pageBg = getComputedStyle(document.body).backgroundColor;
   const bgOf = el => {
-    const target = el.id === 'hero-upcoming-shows' ? el.querySelector('.hero-shows-strip') : el;
-    const c = target ? getComputedStyle(target).backgroundColor : '';
+    const c = getComputedStyle(el).backgroundColor;
     return (!c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)') ? pageBg : c;
   };
-  const blocks = [document.getElementById('top'), document.getElementById('hero-upcoming-shows'),
-    ...document.querySelectorAll('main > section.section, body > section.section'), document.querySelector('footer.footer')]
-    .filter(el => el && el.offsetHeight > 0 && getComputedStyle(el).display !== 'none');
   let n = 0;
   for (let i = 1; i < blocks.length; i++) {
     const above = blocks[i - 1], below = blocks[i];
-    const type = DIVIDER_TYPES[n++ % DIVIDER_TYPES.length];
+    if (bgOf(above) === bgOf(below)) continue; // same colour: a shape would be invisible -> straight
+    const type = EDGE_TYPES[n++ % EDGE_TYPES.length];
     if (type === 'straight') continue;
-    const d = document.createElement('div');
-    d.className = 'sec-divider sd-' + type;
-    d.setAttribute('aria-hidden', 'true');
-    let top = bgOf(above);
-    const bot = bgOf(below);
-    // Same colour on both sides -> pattern would vanish; draw it in the text colour of the block above
-    if (top === bot) top = getComputedStyle(above.id === 'hero-upcoming-shows' ? (above.querySelector('.hero-shows-strip') || above) : above).color;
-    d.style.setProperty('--top', top);
-    d.style.setProperty('--bot', bot);
-    below.before(d);
-    below.style.borderTop = 'none';
     above.style.borderBottom = 'none';
+    below.style.borderTop = 'none';
+    // the block painted on top carries the shape (equal z: the later one paints on top)
+    const owner = zOf(below) >= zOf(above) ? below : above;
+    const side = owner === below ? 'top' : 'bottom';
+    if (!edges.has(owner)) edges.set(owner, {});
+    edges.get(owner)[side] = { type, seed: 1000 + i * 77 };
   }
+  edges.forEach((e, el) => {
+    const layers = [], W = Math.ceil(el.offsetWidth);
+    let th = 0, bh = 0;
+    if (e.top) {
+      const [m, w, h] = edgeSvg(e.top.type, 'top', W, e.top.seed); th = h;
+      layers.push(`${edgeUrl(m, w, h)} left top / 100% ${h}px no-repeat`);
+      el.style.marginTop = `-${h}px`;
+      el.style.paddingTop = `${parseFloat(getComputedStyle(el).paddingTop) + h}px`;
+    }
+    if (e.bottom) {
+      const [m, w, h] = edgeSvg(e.bottom.type, 'bottom', W, e.bottom.seed); bh = h;
+      layers.push(`${edgeUrl(m, w, h)} left bottom / 100% ${h}px no-repeat`);
+      el.style.marginBottom = `-${h}px`;
+      el.style.paddingBottom = `${parseFloat(getComputedStyle(el).paddingBottom) + h}px`;
+    }
+    layers.push(`linear-gradient(#000 0 0) left ${th}px / 100% calc(100% - ${th + bh}px) no-repeat`);
+    el.style.webkitMask = layers.join(', ');
+    el.style.mask = layers.join(', ');
+  });
 }
 
 // Cookie banner
