@@ -532,6 +532,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 1;
   padding: 3rem 2rem;
   max-width: var(--max-w);
   margin: 0 auto;
@@ -2010,3 +2012,26 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
   .show-photo:hover .show-photo-big { display: block; }
   .show-item:has(.show-photo:hover) { position: relative; z-index: 50; }
 }
+
+/* ── HERO BACKGROUND VIDEO ─────────────────────────────────
+   The b/w video is multiplied onto a layer in the page colour (--bg):
+   bright parts = page colour, dark parts = darker. Changing the page
+   colour recolours the video automatically. --hero-video-lift raises the blacks so
+   the multiply doesn't turn everything black (higher = lighter). */
+.hero { --hero-video-lift: 0.3; }
+.hero-video {
+  position: absolute; inset: 0; z-index: 0;
+  background-color: var(--bg); /* page colour: the video is multiplied onto it */
+  isolation: isolate;
+  pointer-events: none;
+}
+.hero-video video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  filter: contrast(calc(1 - var(--hero-video-lift))) brightness(calc(1 + var(--hero-video-lift)));
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-video video.playing { opacity: 1; }
+.hero::before { z-index: 0; }
+.hero-scroll, .hero-accent-v, .hero-accent-h { z-index: 1; }

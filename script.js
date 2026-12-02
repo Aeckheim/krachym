@@ -1188,3 +1188,25 @@ function _lbKeyHandler(e) {
     });
   });
 })();
+
+// ── Hero background video ──
+// Portrait clip for tall screens, landscape for wide ones. Still frame (poster) shows at once,
+// the video only loads after the page has finished loading. "Reduce motion" / data saver -> still frame only.
+(function initHeroVideo() {
+  const wrap = document.querySelector('.hero-video');
+  const video = document.getElementById('hero-video');
+  if (!wrap || !video) return;
+  const tall = window.innerHeight > window.innerWidth;
+  const base = 'videos/hero-' + (tall ? 'hochkant' : 'quer');
+  video.poster = base + '.jpg';
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                (navigator.connection && navigator.connection.saveData);
+  video.classList.add('playing');
+  if (still) return;
+  const start = () => {
+    video.src = base + '.mp4';
+    const p = video.play(); if (p && p.catch) p.catch(() => {});
+  };
+  if (document.readyState === 'complete') setTimeout(start, 300);
+  else window.addEventListener('load', () => setTimeout(start, 300), { once: true });
+})();
