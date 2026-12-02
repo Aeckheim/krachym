@@ -284,25 +284,31 @@ async function loadContent() {
   // All upcoming shows in the slim strip (each links to its entry in the Live list)
   const upcomingEl = document.getElementById('hero-upcoming-shows');
   if (upcomingEl && upcoming.length) {
+    // Flyers of all upcoming shows in one row above the dates (one shared gallery to swipe through).
+    // Only upcoming shows: after the date the show moves to "Past" and keeps its flyer in its own gallery.
+    const flyers = [];
+    upcoming.forEach(s => {
+      const sid = 'show-' + s.date + '-' + slugify(s.venue);
+      (s.photos || []).forEach((p, pi) => flyers.push({ s, p, id: sid + '-photo-' + (pi + 1) }));
+    });
+    const fdata = encGallery(flyers.map(f => ({ src: f.p.full || f.p.thumb, credit: f.p.credit || '', id: f.id })));
+    const flyerRow = flyers.length ? `<div class="upcoming-flyers">${flyers.map((f, i) => `
+      <figure class="upcoming-flyer" onclick="openGallery('${fdata}', ${i})">
+        <img src="${f.p.full || f.p.thumb}" alt="${f.s.venue}, ${f.s.city}" loading="lazy">
+        <figcaption>${formatDate(f.s.date)}</figcaption>
+      </figure>`).join('')}</div>` : '';
     upcomingEl.innerHTML = `
       <div class="hero-shows-strip" style="${c.meta.nav_bg ? `background:${c.meta.nav_bg};` : ''}${c.meta.nav_color ? `color:${c.meta.nav_color};` : ''}">
+        ${flyerRow}
         ${upcoming.map(s => {
-          // Flyers: small thumbnail, big preview on mouse hover, tap/click opens the lightbox
           const sid = 'show-' + s.date + '-' + slugify(s.venue);
-          const gallery = (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, credit: p.credit || '', id: sid + '-photo-' + (pi + 1) }));
-          const gdata = encGallery(gallery);
-          const flyers = (s.photos || []).map((p, pi) => `
-            <button type="button" class="strip-flyer" onclick="openGallery('${gdata}', ${pi})" aria-label="Flyer ${s.venue}">
-              <img class="strip-flyer-thumb" src="${p.thumb || p.full}" alt="" loading="lazy">
-              <img class="strip-flyer-big" src="${p.full || p.thumb}" alt="" loading="lazy">
-            </button>`).join('');
           return `
           <div class="hero-show-row">
             <a href="#${sid}" class="hero-show-item">
               <span class="hero-show-date">${formatDate(s.date)}</span>
               <span class="hero-show-sep">—</span>
               <span class="hero-show-venue">${s.venue}, ${s.city}</span>
-            </a>${flyers}
+            </a>
           </div>`;
         }).join('')}
       </div>
@@ -429,7 +435,7 @@ async function loadContent() {
       const gallery = (s.photos || []).map((p, pi) => ({ src: p.full || p.thumb, credit: p.credit || '', id: sid + '-photo-' + (pi + 1) }));
       const gdata = encGallery(gallery);
       if (withIds) gallery.forEach((g, gi) => registerPhotoLink(g.id, gdata, gi));
-      const photoCircles = (s.photos || []).map((p, pi) => `<div class="show-photo" onclick="openGallery('${gdata}', ${pi})"><img src="${p.thumb}" alt="${s.venue} ${pi+1}" loading="lazy"></div>`).join('');
+      const photoCircles = (s.photos || []).map((p, pi) => `<div class="show-photo" onclick="openGallery('${gdata}', ${pi})"><img class="show-photo-thumb" src="${p.thumb}" alt="${s.venue} ${pi+1}" loading="lazy"><img class="show-photo-big" src="${p.full || p.thumb}" alt="" loading="lazy"></div>`).join('');
       return `
       <div class="show-item"${withIds ? ` id="${sid}"` : ''}>
         <div class="show-date">${formatDate(s.date)}</div>
@@ -456,20 +462,6 @@ async function loadContent() {
   renderShows(upcomingShows, 'shows-upcoming');
   renderShows(pastShows, 'shows-past');
 
-  // Flyers of all upcoming shows in one row above the dates (one shared gallery to swipe through).
-  // Only upcoming shows: after the date the show moves to "Past" and keeps its flyer in its own gallery.
-  const flyersEl = document.getElementById('upcoming-flyers');
-  if (flyersEl) {
-    const flyers = [];
-    upcomingShows.forEach(s => (s.photos || []).forEach((p, pi) => flyers.push({ s, p, id: s._linkId + '-photo-' + (pi + 1) })));
-    const fdata = encGallery(flyers.map(f => ({ src: f.p.full || f.p.thumb, credit: f.p.credit || '', id: f.id })));
-    flyersEl.innerHTML = flyers.map((f, i) => `
-      <figure class="upcoming-flyer" onclick="openGallery('${fdata}', ${i})">
-        <img src="${f.p.full || f.p.thumb}" alt="${f.s.venue}, ${f.s.city}" loading="lazy">
-        <figcaption>${formatDate(f.s.date)}</figcaption>
-      </figure>`).join('');
-    flyersEl.style.display = flyers.length ? '' : 'none';
-  }
 
   // Activate show item closest to screen center on scroll (touch devices only)
   const showsPastEl = document.getElementById('shows-past');
