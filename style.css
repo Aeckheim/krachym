@@ -2056,3 +2056,31 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
    let clicks through to the hero buttons, keep the strip's own content clickable */
 .hero-shows-strip { pointer-events: none; }
 .hero-shows-strip > * { pointer-events: auto; }
+
+/* ── OWN MUSIC PLAYER (release "25") ── */
+.kplayer { margin-top: 1rem; border: 2px solid currentColor; font-family: var(--font-mono); box-shadow: 6px 6px 0 #000; }
+.kp-now { display: flex; gap: 0.9rem; align-items: center; padding: 0.8rem; border-bottom: 2px solid currentColor; }
+.kp-play {
+  flex: 0 0 auto; width: 3rem; height: 3rem; border: 2px solid currentColor; background: transparent;
+  color: inherit; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0;
+}
+.kplayer .kp-play:hover, .kplayer.playing .kp-play { background: currentColor; }
+/* icon dark on the filled button */
+.kplayer .kp-play:hover .kp-ico, .kplayer.playing .kp-play .kp-ico { color: #000; }
+.kp-info { flex: 1; min-width: 0; }
+.kp-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kp-bar { height: 8px; margin: 0.4rem 0 0.25rem; border: 1px solid currentColor; cursor: pointer; position: relative; }
+.kp-fill { height: 100%; width: 0; background: currentColor; }
+.kp-time { font-size: 0.75rem; opacity: 0.8; }
+.kp-list { list-style: none; margin: 0; padding: 0.3rem 0; }
+.kp-track {
+  display: flex; width: 100%; gap: 0.7rem; align-items: baseline; padding: 0.35rem 0.8rem;
+  background: none; border: 0; color: inherit; font: inherit; font-size: 0.85rem; text-align: left; cursor: pointer;
+}
+.kp-track:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
+.kp-track.active { font-weight: 700; background: color-mix(in srgb, currentColor 22%, transparent); }
+.kp-n { width: 1.4em; opacity: 0.6; }
+.kp-t { flex: 1; }
+.kp-d { opacity: 0.7; }
+.kp-buy { display: block; padding: 0.55rem 0.8rem; border-top: 2px solid currentColor; color: inherit; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+.kp-buy:hover { background: color-mix(in srgb, currentColor 15%, transparent); }

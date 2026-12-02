@@ -369,7 +369,7 @@ async function loadContent() {
             <div class="release-meta">${r.year}${r.type ? ' · ' + tc(r.type) : ''}</div>
             <p class="release-description">${tc(r.description).replace(/\n/g, '<br>')}</p>
             ${shareButton(rid)}
-            ${r.bandcamp_embed_id ? `<div class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcamp_embed_id}/size=large/bgcol=8252fe/linkcol=f5f500/tracklist=true/artwork=small/">${embedGate(r.link)}</div>` : (r.link ? `<a class="release-listen-btn" href="${r.link}" target="_blank" rel="noopener">${t('release.listen')}</a>` : '')}
+            ${r.tracks && r.tracks.length ? trackPlayer(r, rid) : r.bandcamp_embed_id ? `<div class="bandcamp-player" data-src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcamp_embed_id}/size=large/bgcol=8252fe/linkcol=f5f500/tracklist=true/artwork=small/">${embedGate(r.link)}</div>` : (r.link ? `<a class="release-listen-btn" href="${r.link}" target="_blank" rel="noopener">${t('release.listen')}</a>` : '')}
           </div>
         </div>
       `;
@@ -391,6 +391,7 @@ async function loadContent() {
   }).join('');
 
   try { if (localStorage.getItem('embeds-ok') === '1') document.querySelectorAll('.bandcamp-player[data-src]').forEach(loadEmbed); } catch (e) {}
+  initTrackPlayers();
 
   // Videos
   const vidGrid = document.getElementById('videos-grid');
@@ -868,6 +869,77 @@ function initMerchWidget() {
   if (location.hash === '#merch' || !('IntersectionObserver' in window)) return load();
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
   io.observe(box);
+}
+
+// ── Own music player (songs hosted on this site: no third party, no consent needed) ──
+// Track list + cover show at once; an audio file only loads when it is played.
+const _kpTracks = {};
+const fmtTime = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function trackPlayer(r, rid) {
+  _kpTracks[rid] = r.tracks;
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<div class="kplayer" data-rid="${rid}">
+      <div class="kp-now">
+        <button type="button" class="kp-play" aria-label="play"><span class="kp-ico">&#9654;</span></button>
+        <div class="kp-info">
+          <div class="kp-title">${esc(r.tracks[0].title)}</div>
+          <div class="kp-bar"><div class="kp-fill"></div></div>
+          <div class="kp-time"><span class="kp-cur">0:00</span> / <span class="kp-dur">${fmtTime(r.tracks[0].duration)}</span></div>
+        </div>
+      </div>
+      <ol class="kp-list">${r.tracks.map((tr, i) => `
+        <li><button type="button" class="kp-track${i === 0 ? ' active' : ''}" data-i="${i}">
+          <span class="kp-n">${i + 1}</span><span class="kp-t">${esc(tr.title)}</span><span class="kp-d">${fmtTime(tr.duration)}</span>
+        </button></li>`).join('')}
+      </ol>
+      ${r.link ? `<a class="kp-buy" href="${r.link}" target="_blank" rel="noopener">${t('player.buy')}</a>` : ''}
+      <audio preload="none"></audio>
+    </div>`;
+}
+function initTrackPlayers() {
+  document.querySelectorAll('.kplayer').forEach(box => {
+    const tracks = _kpTracks[box.dataset.rid] || [];
+    const audio = box.querySelector('audio'), playBtn = box.querySelector('.kp-play');
+    const title = box.querySelector('.kp-title'), fill = box.querySelector('.kp-fill');
+    const cur = box.querySelector('.kp-cur'), dur = box.querySelector('.kp-dur');
+    const rows = [...box.querySelectorAll('.kp-track')];
+    let idx = 0;
+    const select = (i, autoplay) => {
+      idx = (i + tracks.length) % tracks.length;
+      rows.forEach((r, k) => r.classList.toggle('active', k === idx));
+      title.textContent = tracks[idx].title;
+      dur.textContent = fmtTime(tracks[idx].duration);
+      cur.textContent = '0:00'; fill.style.width = '0%';
+      audio.src = tracks[idx].src;
+      if (autoplay) audio.play().catch(() => {});
+    };
+    playBtn.addEventListener('click', () => {
+      if (!audio.getAttribute('src')) return select(idx, true);
+      audio.paused ? audio.play().catch(() => {}) : audio.pause();
+    });
+    rows.forEach((r, i) => r.addEventListener('click', () => {
+      if (i === idx && audio.getAttribute('src')) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
+      else select(i, true);
+    }));
+    audio.addEventListener('play', () => {
+      document.querySelectorAll('.kplayer audio').forEach(a => { if (a !== audio) a.pause(); });
+      box.classList.add('playing'); playBtn.firstChild.innerHTML = '&#10074;&#10074;'; playBtn.setAttribute('aria-label', 'pause');
+    });
+    audio.addEventListener('pause', () => { box.classList.remove('playing'); playBtn.firstChild.innerHTML = '&#9654;'; playBtn.setAttribute('aria-label', 'play'); });
+    audio.addEventListener('timeupdate', () => {
+      const d = audio.duration || tracks[idx].duration;
+      cur.textContent = fmtTime(audio.currentTime);
+      fill.style.width = (d ? audio.currentTime / d * 100 : 0) + '%';
+    });
+    audio.addEventListener('ended', () => { if (idx < tracks.length - 1) select(idx + 1, true); });
+    box.querySelector('.kp-bar').addEventListener('click', e => {
+      if (!audio.getAttribute('src')) select(idx, false);
+      const rect = e.currentTarget.getBoundingClientRect();
+      const d = audio.duration || tracks[idx].duration;
+      audio.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * d;
+      audio.play().catch(() => {});
+    });
+  });
 }
 
 // Bandcamp player only loads after a click (it brings Google Analytics along).

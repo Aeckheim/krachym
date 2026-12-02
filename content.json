@@ -19,7 +19,39 @@
       "cover": "images/cover-25.jpg",
       "link": "https://krachym.bandcamp.com/album/25",
       "bandcamp_embed_id": "734919516",
-      "description": "demo recordings with songs about love, war and animals"
+      "description": "demo recordings with songs about love, war and animals",
+      "tracks": [
+        {
+          "title": "Kill Money Industry",
+          "src": "audio/25/01-kill-money-industry.mp3",
+          "duration": 380
+        },
+        {
+          "title": "Evacuate Yourself",
+          "src": "audio/25/02-evacuate-yourself.mp3",
+          "duration": 303
+        },
+        {
+          "title": "children'n'minefields",
+          "src": "audio/25/03-children-n-minefields.mp3",
+          "duration": 190
+        },
+        {
+          "title": "Loopingnation",
+          "src": "audio/25/04-loopingnation.mp3",
+          "duration": 256
+        },
+        {
+          "title": "Geigerzähler des Mittelstands",
+          "src": "audio/25/05-geigerzaehler-des-mittelstands.mp3",
+          "duration": 249
+        },
+        {
+          "title": "Top Gun 33 | every war ends",
+          "src": "audio/25/06-top-gun-33.mp3",
+          "duration": 332
+        }
+      ]
     }
   ],
   "photos": [
