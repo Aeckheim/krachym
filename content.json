@@ -114,6 +114,12 @@
             "full": "images/Weekender_Rayo_X.jpg",
             "thumb": "images/thumb_Weekender_Rayo_X.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Rayo-X",
+            "url": ""
+          }
         ]
       },
       {
@@ -122,7 +128,13 @@
         "city": "Halle",
         "country": "DE",
         "tickets": "",
-        "photos": []
+        "photos": [],
+        "lineup": [
+          {
+            "name": "Rayo-X",
+            "url": ""
+          }
+        ]
       },
       {
         "date": "2026-12-13",
@@ -135,6 +147,16 @@
             "full": "images/Gaengeviertel_Soft_Issue.jpg",
             "thumb": "images/thumb_Gaengeviertel_Soft_Issue.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "monoslug",
+            "url": ""
+          },
+          {
+            "name": "Rayo-X",
+            "url": ""
+          }
         ]
       },
       {
@@ -143,7 +165,17 @@
         "city": "Leipzig",
         "country": "DE",
         "tickets": "",
-        "photos": []
+        "photos": [],
+        "lineup": [
+          {
+            "name": "Don Vito",
+            "url": "https://donvito.bandcamp.com/"
+          },
+          {
+            "name": "Sync Madres",
+            "url": ""
+          }
+        ]
       },
       {
         "date": "2027-02-01",
@@ -169,11 +201,16 @@
         "city": "Leipzig",
         "country": "DE",
         "tickets": "",
-        "note": "+ TTT-Turbo",
         "photos": [
           {
             "thumb": "images/Screenshot 2026-03-06 203346.png",
             "full": "images/Screenshot 2026-03-06 203346.png"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "TTT-Turbo",
+            "url": ""
           }
         ]
       },
@@ -196,11 +233,16 @@
         "city": "Leipzig",
         "country": "DE",
         "tickets": "",
-        "note": "+ Nuances D'Engrais",
         "photos": [
           {
             "thumb": "images/kub_teddy.jpg",
             "full": "images/kub_teddy.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Nuances D'Engrais",
+            "url": ""
           }
         ]
       },
@@ -236,7 +278,6 @@
         "city": "Tilburg",
         "country": "NL",
         "tickets": "",
-        "note": "+ Omni Selassie etc",
         "photos": [
           {
             "thumb": "images/MurfMurw24-Krachim-29092024-JostijnLigtvoetFotografie-36.jpg",
@@ -245,6 +286,12 @@
           {
             "thumb": "images/thumb_murw.jpg",
             "full": "images/murw.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Omni Selassi",
+            "url": "https://omniselassi.bandcamp.com/"
           }
         ]
       },
@@ -349,6 +396,16 @@
             "thumb": "images/thumb_OPT.jpg",
             "full": "images/OPT.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Ariel My Friend",
+            "url": "https://arielmyfriend.bandcamp.com/"
+          },
+          {
+            "name": "Baustelle",
+            "url": ""
+          }
         ]
       },
       {
@@ -395,6 +452,16 @@
           {
             "thumb": "images/thumb_hp7.jpg",
             "full": "images/hp7.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Torte La Bûche A.K.A.",
+            "url": ""
+          },
+          {
+            "name": "Leon Goltermann & Pina Rücker",
+            "url": "https://linktr.ee/krickl_krackl"
           }
         ]
       },
@@ -468,6 +535,16 @@
             "thumb": "images/thumb_L1001613.jpg",
             "full": "images/L1001613.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Elva Skyn",
+            "url": ""
+          },
+          {
+            "name": "Selma",
+            "url": ""
+          }
         ]
       },
       {
@@ -481,6 +558,20 @@
             "thumb": "images/thumb_grrrndzero.jpg",
             "full": "images/grrrndzero.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "H_U_T_",
+            "url": "https://hutorg.bandcamp.com/"
+          },
+          {
+            "name": "Wukir Suryadi",
+            "url": ""
+          },
+          {
+            "name": "davidX",
+            "url": ""
+          }
         ]
       },
       {
@@ -493,6 +584,16 @@
           {
             "thumb": "images/thumb_lokomov.jpg",
             "full": "images/lokomov.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Ginger Hail",
+            "url": ""
+          },
+          {
+            "name": "SUPERKOLLISION",
+            "url": ""
           }
         ]
       },
@@ -581,6 +682,12 @@
             "full": "images/tote_guardianangel.jpg",
             "thumb": "images/thumb_tote_guardianangel.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "My Guardian Angel",
+            "url": ""
+          }
         ]
       },
       {
@@ -593,6 +700,16 @@
           {
             "thumb": "images/thumb_socialclub.jpg",
             "full": "images/socialclub.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "NoTurns",
+            "url": ""
+          },
+          {
+            "name": "Boggle",
+            "url": "https://boggle.bandcamp.com/"
           }
         ]
       },
@@ -666,14 +783,42 @@
         "venue": "Villa Kuriosum",
         "city": "Berlin",
         "country": "DE",
-        "tickets": ""
+        "tickets": "",
+        "lineup": [
+          {
+            "name": "Keyo Roses Flying Circus",
+            "url": "https://www.instagram.com/keyorosesflyingcircus/"
+          },
+          {
+            "name": "Guy&Bianca",
+            "url": ""
+          },
+          {
+            "name": "Madame Zakaüs",
+            "url": ""
+          },
+          {
+            "name": "Psylhouette",
+            "url": ""
+          },
+          {
+            "name": "The Amazing Sugar Glider Adventure",
+            "url": ""
+          }
+        ]
       },
       {
         "date": "2026-06-17",
         "venue": "Chez Heinz",
         "city": "Hannover",
         "country": "DE",
-        "tickets": ""
+        "tickets": "",
+        "lineup": [
+          {
+            "name": "Keyo Roses Flying Circus",
+            "url": "https://www.instagram.com/keyorosesflyingcircus/"
+          }
+        ]
       },
       {
         "date": "2026-06-26",
@@ -687,7 +832,17 @@
         "venue": "Kultur im Bunker",
         "city": "Bremen",
         "country": "DE",
-        "tickets": ""
+        "tickets": "",
+        "lineup": [
+          {
+            "name": "Pink Stiletto",
+            "url": "https://pinkstiletto.bandcamp.com/"
+          },
+          {
+            "name": "Keyo Roses Flying Circus",
+            "url": "https://www.instagram.com/keyorosesflyingcircus/"
+          }
+        ]
       },
       {
         "date": "2026-08-02",
@@ -719,6 +874,12 @@
           {
             "full": "images/photo_2_2026-11-01_08-42-24.jpg",
             "thumb": "images/thumb_photo_2_2026-11-01_08-42-24.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Kim Dracula",
+            "url": ""
           }
         ]
       }

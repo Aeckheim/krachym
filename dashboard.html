@@ -1190,6 +1190,17 @@ function renderShows(type) {
         <div class="field"><label>Tickets URL (optional)</label><input type="url" value="${s.tickets||''}" oninput="data.shows.${type}[${i}].tickets=this.value" /></div>
       </div>
       <div class="field" style="margin-top:0.5rem">
+        <label>Mit dabei (andere Bands) – Anzeige: + Band A + Band B</label>
+        ${(s.lineup || []).map((b, bi) => `
+          <div style="display:flex;gap:0.4rem;margin-top:0.3rem;align-items:center">
+            <input value="${(b.name||'').replace(/"/g,'&quot;')}" placeholder="Bandname" style="flex:1" oninput="data.shows.${type}[${i}].lineup[${bi}].name=this.value" />
+            <input type="url" value="${(b.url||'').replace(/"/g,'&quot;')}" placeholder="Link zur Musik (Bandcamp, Spotify …)" style="flex:2" oninput="data.shows.${type}[${i}].lineup[${bi}].url=this.value" />
+            <button class="btn btn-ghost btn-sm" title="nach oben" onclick="moveLineup('${type}',${i},${bi},-1)">↑</button>
+            <button class="btn btn-danger btn-sm" onclick="removeLineup('${type}',${i},${bi})">✕</button>
+          </div>`).join('')}
+        <button class="btn btn-ghost btn-sm" style="margin-top:0.4rem" onclick="addLineup('${type}',${i})">+ Band</button>
+      </div>
+      <div class="field" style="margin-top:0.5rem">
         <label>Fotos (erscheinen beim Hovern)</label>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-top:0.4rem">
           ${(s.photos || []).map((p, pi) => `
@@ -1312,6 +1323,22 @@ async function githubPutFile(token, repo, path, content, message) {
     throw new Error('GitHub-Token abgelaufen/ungültig – bitte neuen Token eintragen');
   }
   if (!res.ok) throw new Error('GitHub API ' + res.status);
+}
+
+function addLineup(type, i) {
+  const s = data.shows[type][i];
+  (s.lineup = s.lineup || []).push({ name: '', url: '' });
+  renderShows(type);
+}
+function removeLineup(type, i, bi) {
+  data.shows[type][i].lineup.splice(bi, 1);
+  renderShows(type);
+}
+function moveLineup(type, i, bi, dir) {
+  const arr = data.shows[type][i].lineup, j = bi + dir;
+  if (j < 0 || j >= arr.length) return;
+  [arr[bi], arr[j]] = [arr[j], arr[bi]];
+  renderShows(type);
 }
 
 function removeShowPhoto(type, i, pi) {

@@ -1182,6 +1182,10 @@ body:not(.touch) .show-item:hover .show-photo {
 }
 .show-note  { font-size: 0.72rem; color: rgba(245,245,0,0.55); font-weight: 400; margin-left: 0.5rem; }
 .show-city  { font-size: 0.78rem; font-weight: 400; color: rgba(245,245,0,0.6); margin-top: 0.05rem; }
+.show-lineup { font-size: 0.75rem; color: rgba(245,245,0,0.7); margin-top: 0.15rem; line-height: 1.5; }
+.show-lineup a { color: inherit; text-decoration: underline; text-decoration-color: rgba(245,245,0,0.35); text-underline-offset: 2px; }
+.show-lineup a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.show-lineup-plus { opacity: 0.55; }
 .show-tickets a {
   font-family: var(--font-mono);
   font-size: 0.72rem;

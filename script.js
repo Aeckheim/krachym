@@ -439,6 +439,7 @@ async function loadContent() {
             ${photoCircles}
           </div>
           <div class="show-city">${s.city}${s.country ? ', ' + (LANG === 'ja' && I18N.ja['country.' + s.country] ? I18N.ja['country.' + s.country] : s.country) : ''}</div>
+          ${lineupHtml(s.lineup)}
         </div>
         <div class="show-tickets">
           ${s.tickets ? `<a href="${s.tickets}" target="_blank" rel="noopener">${t('live.tickets')}</a>` : ''}
@@ -732,6 +733,16 @@ function loadEmbed(box) {
   if (remember && remember.checked) { try { localStorage.setItem('embeds-ok', '1'); } catch (e) {} }
   box.innerHTML = `<iframe style="border:0;width:100%;height:330px" src="${box.dataset.src}" seamless title="Bandcamp"></iframe>`;
   delete box.dataset.src;
+}
+
+// Other acts on the bill: "+ Band A + Band B" (each linked to its music if a URL is given)
+function lineupHtml(lineup) {
+  const acts = (lineup || []).filter(b => b && b.name);
+  if (!acts.length) return '';
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  return '<div class="show-lineup">' + acts.map(b => '<span class="show-lineup-plus">+</span> ' +
+    (b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : `<span>${esc(b.name)}</span>`)
+  ).join(' ') + '</div>';
 }
 
 // Encode a photo gallery [{src, credit}] for safe use inside a single-quoted onclick attribute.
