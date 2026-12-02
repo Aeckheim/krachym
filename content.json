@@ -499,6 +499,24 @@
             "thumb": "images/thumb_akenkalypse.jpg",
             "full": "images/akenkalypse.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Bigout Brigitte",
+            "url": ""
+          },
+          {
+            "name": "Vojdi",
+            "url": "https://vojdi.bandcamp.com/"
+          },
+          {
+            "name": "Bodo Hansen",
+            "url": "https://soundcloud.com/bodo-hansen"
+          },
+          {
+            "name": "S.A.U.",
+            "url": "https://saumusic1.bandcamp.com/"
+          }
         ]
       },
       {
@@ -595,10 +613,6 @@
           },
           {
             "name": "Iva Svoboda",
-            "url": ""
-          },
-          {
-            "name": "Princess Tweedle Needle",
             "url": ""
           }
         ]
