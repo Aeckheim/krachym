@@ -253,7 +253,7 @@
         ]
       },
       {
-        "date": "2024-06-11",
+        "date": "2023-06-11",
         "venue": "SpXlXnkX",
         "city": "Leipzig",
         "country": "DE",
@@ -262,6 +262,20 @@
           {
             "thumb": "images/thumb_spelunke.jpg",
             "full": "images/spelunke.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "FiS",
+            "url": "https://fisfisfisfis.bandcamp.com/"
+          },
+          {
+            "name": "St.UPID",
+            "url": "https://stupid666.bandcamp.com/"
+          },
+          {
+            "name": "Double Job",
+            "url": "https://doublejob.bandcamp.com/"
           }
         ]
       },
@@ -421,7 +435,7 @@
           },
           {
             "name": "Bilirubin",
-            "url": ""
+            "url": "https://bilifuckingrubin.bandcamp.com/"
           },
           {
             "name": "Jeonmonori (전모놀이)",
@@ -589,7 +603,7 @@
         ]
       },
       {
-        "date": "2025-11-21",
+        "date": "2025-09-12",
         "venue": "Funken Academy",
         "city": "Chemnitz",
         "country": "DE",
@@ -820,7 +834,7 @@
         "lineup": [
           {
             "name": "Schade",
-            "url": ""
+            "url": "https://soschade.bandcamp.com/"
           }
         ]
       },
@@ -850,7 +864,7 @@
           },
           {
             "name": "Bilirubin",
-            "url": ""
+            "url": "https://bilifuckingrubin.bandcamp.com/"
           }
         ]
       },
