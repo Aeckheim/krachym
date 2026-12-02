@@ -664,24 +664,30 @@ function buildDividers() {
     edges.get(owner)[side] = { type, seed: 1000 + i * 77 };
   }
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  growEls.length = 0;
   edges.forEach((e, el) => {
     const W = Math.ceil(el.offsetWidth);
     const img = [], pos = [], size = [], rep = [];
     let th = 0, bh = 0;
     const sines = []; // {i, side, w, h} for the waver animation
+    const grow = []; // zigzag layers whose spikes get longer while scrolling
     ['top', 'bottom'].forEach(side => {
       if (!e[side]) return;
-      const [m, w, h] = edgeSvg(e[side].type, side, W, e[side].seed);
-      if (side === 'top') th = h; else bh = h;
-      const isSine = e[side].type === 'sine' || e[side].type === 'zigzag'; // tiled + animated
-      if (isSine) sines.push({ i: img.length, side, w, h });
+      const type = e[side].type;
+      const [m, w, h] = edgeSvg(type, side, W, e[side].seed);
+      const tiled = type === 'sine' || type === 'zigzag';
+      // zigzag: reserve a tall zone up front, the spikes grow into it on scroll (no layout jump)
+      const zone = type === 'zigzag' ? ZIGZAG_MAX : h;
+      if (side === 'top') th = zone; else bh = zone;
+      if (type === 'sine') sines.push({ i: img.length, side, w, h });
+      if (type === 'zigzag') grow.push({ i: img.length, side, w, h, zone });
       img.push(edgeUrl(m, w, h));
-      pos.push(`left 0px ${side} 0px`);
-      size.push(isSine ? `${w}px ${h}px` : `100% ${h}px`);
-      rep.push(isSine ? 'repeat-x' : 'no-repeat');
-      el.style[side === 'top' ? 'marginTop' : 'marginBottom'] = `-${h}px`;
+      pos.push(`left 0px ${side} ${zone - h}px`);
+      size.push(tiled ? `${w}px ${h}px` : `100% ${h}px`);
+      rep.push(tiled ? 'repeat-x' : 'no-repeat');
+      el.style[side === 'top' ? 'marginTop' : 'marginBottom'] = `-${zone}px`;
       const pk = side === 'top' ? 'paddingTop' : 'paddingBottom';
-      el.style[pk] = `${parseFloat(getComputedStyle(el)[pk]) + h}px`;
+      el.style[pk] = `${parseFloat(getComputedStyle(el)[pk]) + zone}px`;
     });
     // solid part reaches 1px into each edge zone -> no hairline gap between the layers
     const ot = th ? 1 : 0, ob = bh ? 1 : 0;
@@ -690,6 +696,7 @@ function buildDividers() {
     const set = (k, v) => { el.style[k] = v; el.style['webkit' + k[0].toUpperCase() + k.slice(1)] = v; };
     set('maskImage', img.join(', ')); set('maskPosition', pos.join(', '));
     set('maskSize', size.join(', ')); set('maskRepeat', rep.join(', '));
+    if (grow.length) { el._edgeGrow = { pos, size, grow }; growEls.push(el); }
     // Sine and zigzag edges waver: drift sideways and slowly get flatter / higher again
     if (sines.length && !still) {
       const frames = [];
@@ -706,7 +713,33 @@ function buildDividers() {
       el._edgeAnim = el.animate(frames, { duration: 16000, iterations: Infinity });
     }
   });
+  updateEdgeGrow();
 }
+
+// Zigzag spikes get longer while scrolling down, up to very long (ZIGZAG_MAX px)
+const ZIGZAG_MAX = 340;
+const growEls = [];
+function updateEdgeGrow() {
+  if (!growEls.length) return;
+  const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 1.2)));
+  const ease = p * p * (3 - 2 * p);
+  growEls.forEach(el => {
+    const g = el._edgeGrow, P = g.pos.slice(), S = g.size.slice();
+    g.grow.forEach(({ i, side, w, h, zone }) => {
+      const hh = h + (zone - h) * ease;
+      P[i] = `left 0px ${side} ${(zone - hh).toFixed(1)}px`;
+      S[i] = `${w}px ${hh.toFixed(1)}px`;
+    });
+    const ps = P.join(', '), ss = S.join(', ');
+    el.style.maskPosition = ps; el.style.webkitMaskPosition = ps;
+    el.style.maskSize = ss; el.style.webkitMaskSize = ss;
+  });
+}
+let _growTick = false;
+window.addEventListener('scroll', () => {
+  if (_growTick) return; _growTick = true;
+  requestAnimationFrame(() => { updateEdgeGrow(); _growTick = false; });
+}, { passive: true });
 
 // Cookie banner
 (function() {

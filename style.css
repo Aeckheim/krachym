@@ -2052,3 +2052,7 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 
 /* Tagline under the hero name hidden: the same words already run in the marquee bar above */
 #hero-tagline { display: none; }
+/* The strip reaches far up into the hero (room for the growing zigzag spikes):
+   let clicks through to the hero buttons, keep the strip's own content clickable */
+.hero-shows-strip { pointer-events: none; }
+.hero-shows-strip > * { pointer-events: auto; }
