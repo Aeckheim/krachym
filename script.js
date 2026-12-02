@@ -585,7 +585,7 @@ loadContent().then(() => {
 // No extra strips: the block that lies on top (higher z-index) gets a shaped edge via CSS mask and
 // reaches a few pixels into its neighbour. So the block's own background, grain, gradients and
 // animations continue right into the teeth/waves. Shapes are SVG -> smooth, anti-aliased edges.
-const EDGE_TYPES = ['zigzag', 'checker', 'sine', 'straight', 'sine', 'straight', 'checker', 'sine'];
+const EDGE_TYPES = ['straight', 'checker', 'sine', 'straight', 'sine', 'straight', 'checker', 'sine'];
 let _edgeResize;
 window.addEventListener('resize', () => { clearTimeout(_edgeResize); _edgeResize = setTimeout(buildDividers, 250); });
 // Seeded random numbers: every edge looks irregular, but the same on every visit
