@@ -584,7 +584,7 @@ loadContent().then(() => {
 // No extra strips: the block that lies on top (higher z-index) gets a shaped edge via CSS mask and
 // reaches a few pixels into its neighbour. So the block's own background, grain, gradients and
 // animations continue right into the teeth/waves. Shapes are SVG -> smooth, anti-aliased edges.
-const EDGE_TYPES = ['zigzag', 'checker', 'sine', 'straight', 'sine', 'zigzag', 'checker', 'sine'];
+const EDGE_TYPES = ['zigzag', 'checker', 'sine', 'straight', 'sine', 'straight', 'checker', 'sine'];
 let _edgeResize;
 window.addEventListener('resize', () => { clearTimeout(_edgeResize); _edgeResize = setTimeout(buildDividers, 250); });
 // Seeded random numbers: every edge looks irregular, but the same on every visit
@@ -598,16 +598,20 @@ const EDGE_H = { zigzag: 48, sine: 22, checker: 64 };
 function edgeSvg(type, side, W, seed) {  // W may be changed (sine: one period)
   const H = EDGE_H[type], r = edgeRng(seed), rnd = (a, b) => a + r() * (b - a);
   let d = '';
-  if (type === 'zigzag') {            // teeth of different width and length: many short, some long spikes
-    d = `M0 ${H}`;
-    for (let x = 0; x < W;) {
+  if (type === 'zigzag') {            // teeth of different width and length; one tile of ~700px repeats (so it can drift)
+    const teeth = [];
+    let sum = 0;
+    while (sum < 700) {
       const long = r() < 0.3;
-      const h = long ? rnd(H * 0.6, H) : rnd(H * 0.12, H * 0.45);
-      const w = long ? rnd(14, 34) : rnd(10, 40);
-      d += `L${(x + w * rnd(0.3, 0.7)).toFixed(1)} ${(H - h).toFixed(1)}L${(x + w).toFixed(1)} ${H}`;
-      x += w;
+      const t = { h: long ? rnd(H * 0.6, H) : rnd(H * 0.12, H * 0.45), w: long ? rnd(14, 34) : rnd(10, 40), p: rnd(0.3, 0.7) };
+      teeth.push(t); sum += t.w;
     }
-    d += `L${W} ${H}Z`;
+    const P = Math.round(sum), k = P / sum;   // stretch to a whole-pixel tile
+    d = `M-2 ${H}L0 ${H}`;
+    let x = 0;
+    teeth.forEach(t => { const w = t.w * k; d += `L${(x + w * t.p).toFixed(2)} ${(H - t.h).toFixed(2)}L${(x + w).toFixed(2)} ${H}`; x += w; });
+    d += `L${P + 2} ${H}Z`;
+    W = P;
   } else if (type === 'sine') {       // long, flat sine curve going up and down; one period = one tile
     const A = H / 2 - 1, L = Math.round(rnd(380, 560));
     // drawn slightly past both tile borders (clipped by the viewBox) so repeated tiles join without seams
@@ -669,7 +673,7 @@ function buildDividers() {
       if (!e[side]) return;
       const [m, w, h] = edgeSvg(e[side].type, side, W, e[side].seed);
       if (side === 'top') th = h; else bh = h;
-      const isSine = e[side].type === 'sine';
+      const isSine = e[side].type === 'sine' || e[side].type === 'zigzag'; // tiled + animated
       if (isSine) sines.push({ i: img.length, side, w, h });
       img.push(edgeUrl(m, w, h));
       pos.push(`left 0px ${side} 0px`);
@@ -686,7 +690,7 @@ function buildDividers() {
     const set = (k, v) => { el.style[k] = v; el.style['webkit' + k[0].toUpperCase() + k.slice(1)] = v; };
     set('maskImage', img.join(', ')); set('maskPosition', pos.join(', '));
     set('maskSize', size.join(', ')); set('maskRepeat', rep.join(', '));
-    // Sine edges waver: drift sideways and slowly get flatter / higher again
+    // Sine and zigzag edges waver: drift sideways and slowly get flatter / higher again
     if (sines.length && !still) {
       const frames = [];
       for (let f = 0; f <= 8; f++) {
