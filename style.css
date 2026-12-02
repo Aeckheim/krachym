@@ -2049,3 +2049,6 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
   -webkit-text-stroke: 1px #000;
   paint-order: stroke fill;
 }
+
+/* Tagline under the hero name hidden: the same words already run in the marquee bar above */
+#hero-tagline { display: none; }
