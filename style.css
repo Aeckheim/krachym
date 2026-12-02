@@ -2084,3 +2084,5 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 .kp-d { opacity: 0.7; }
 .kp-buy { display: block; padding: 0.55rem 0.8rem; border-top: 2px solid currentColor; color: inherit; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
 .kp-buy:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
+/* Cubes without numbers */
+.obj-cube .lofi-face::after { content: none !important; }
