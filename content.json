@@ -147,6 +147,14 @@
         "country": "JP",
         "tickets": "",
         "photos": []
+      },
+      {
+        "date": "2027-03-27",
+        "venue": "K19",
+        "city": "Berlin",
+        "country": "DE",
+        "tickets": "",
+        "photos": []
       }
     ],
     "past": [
