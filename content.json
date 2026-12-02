@@ -130,7 +130,12 @@
         "city": "Hamburg",
         "country": "DE",
         "tickets": "",
-        "photos": []
+        "photos": [
+          {
+            "full": "images/Gaengeviertel_Soft_Issue.jpg",
+            "thumb": "images/thumb_Gaengeviertel_Soft_Issue.jpg"
+          }
+        ]
       },
       {
         "date": "2026-12-19",
