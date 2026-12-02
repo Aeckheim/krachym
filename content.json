@@ -384,6 +384,12 @@
             "thumb": "images/thumb_mitjohannes.jpg",
             "full": "images/mitjohannes.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Adam Aal",
+            "url": ""
+          }
         ]
       },
       {
@@ -397,6 +403,12 @@
             "thumb": "images/IMG_2298.JPG",
             "full": "images/IMG_2298.JPG"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Hallo Schösi",
+            "url": "https://halloschoesi.bandcamp.com/"
+          }
         ]
       },
       {
@@ -409,6 +421,12 @@
           {
             "thumb": "images/thumb_zimmt.jpg",
             "full": "images/zimmt.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Kollektiv💞:💞Koeln",
+            "url": ""
           }
         ]
       },
@@ -568,6 +586,20 @@
           {
             "thumb": "images/thumb_cringefest2.jpg",
             "full": "images/cringefest2.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "100€ Band",
+            "url": "https://100euroband.bandcamp.com/"
+          },
+          {
+            "name": "Iva Svoboda",
+            "url": ""
+          },
+          {
+            "name": "Princess Tweedle Needle",
+            "url": ""
           }
         ]
       },
@@ -898,7 +930,17 @@
         "venue": "Busy Hands Fest",
         "city": "Leipzig",
         "country": "DE",
-        "tickets": ""
+        "tickets": "",
+        "lineup": [
+          {
+            "name": "Jens Ausderwäsche",
+            "url": "https://roe13recs.bandcamp.com/album/mir"
+          },
+          {
+            "name": "Die Quittung",
+            "url": "https://diequittung.bandcamp.com/"
+          }
+        ]
       },
       {
         "date": "2026-06-13",
@@ -947,7 +989,13 @@
         "venue": "Volksbad",
         "city": "Flensburg",
         "country": "DE",
-        "tickets": ""
+        "tickets": "",
+        "lineup": [
+          {
+            "name": "Keyo Roses Flying Circus",
+            "url": "https://open.spotify.com/album/3Bdf1tRntXqhBCq1mJH6wE"
+          }
+        ]
       },
       {
         "date": "2026-06-27",
