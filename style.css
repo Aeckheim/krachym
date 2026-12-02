@@ -681,14 +681,16 @@ a { color: inherit; text-decoration: none; }
 }
 .upcoming-flyer {
   margin: 0;
-  width: 120px;
+  width: auto;
   cursor: pointer;
   position: relative;
 }
 .upcoming-flyer img {
   display: block;
-  width: 100%;
-  height: auto;
+  height: 150px; /* same height for every poster -> dates line up */
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
   border: 2px solid currentColor;
   transform-origin: top center;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
@@ -710,7 +712,7 @@ body:not(.touch) .upcoming-flyer:hover img {
 }
 body:not(.touch) .upcoming-flyer:first-child img { transform-origin: top left; }
 @media (max-width: 640px) {
-  .upcoming-flyer { width: 96px; }
+  .upcoming-flyer img { height: 120px; max-width: 190px; }
 }
 
 /* ── HERO UPCOMING SHOWS STRIP ────────────────────────────── */

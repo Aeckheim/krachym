@@ -295,7 +295,6 @@ async function loadContent() {
     const flyerRow = flyers.length ? `<div class="upcoming-flyers">${flyers.map((f, i) => `
       <figure class="upcoming-flyer" onclick="openGallery('${fdata}', ${i})">
         <img src="${f.p.full || f.p.thumb}" alt="${f.s.venue}, ${f.s.city}" loading="lazy">
-        <figcaption>${formatDate(f.s.date)}</figcaption>
       </figure>`).join('')}</div>` : '';
     upcomingEl.innerHTML = `
       <div class="hero-shows-strip" style="${c.meta.nav_bg ? `background:${c.meta.nav_bg};` : ''}${c.meta.nav_color ? `color:${c.meta.nav_color};` : ''}">
