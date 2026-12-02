@@ -2039,6 +2039,8 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 .hero-accent-v { display: none; }
 
 /* ── SECTION EDGES: shapes are set by script.js (buildDividers) as CSS masks ── */
+/* glowing line at the bottom of the hero would shine through between the teeth */
+.hero-accent-h { display: none; }
 
 /* Hero name like the stage rider title: hard black drop shadow + very thin black outline.
    The shadow sits on a wrapper (filter), so the name's own glow/neon animation keeps running. */

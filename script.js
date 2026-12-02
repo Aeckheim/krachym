@@ -584,7 +584,7 @@ loadContent().then(() => {
 // No extra strips: the block that lies on top (higher z-index) gets a shaped edge via CSS mask and
 // reaches a few pixels into its neighbour. So the block's own background, grain, gradients and
 // animations continue right into the teeth/waves. Shapes are SVG -> smooth, anti-aliased edges.
-const EDGE_TYPES = ['zigzag', 'checker', 'wave', 'straight', 'wave-in', 'zigzag', 'checker', 'wave'];
+const EDGE_TYPES = ['zigzag', 'checker', 'sine', 'straight', 'sine', 'zigzag', 'checker', 'sine'];
 let _edgeResize;
 window.addEventListener('resize', () => { clearTimeout(_edgeResize); _edgeResize = setTimeout(buildDividers, 250); });
 // Seeded random numbers: every edge looks irregular, but the same on every visit
@@ -592,7 +592,7 @@ function edgeRng(seed) {
   return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-const EDGE_H = { zigzag: 48, wave: 24, 'wave-in': 22, checker: 40 };
+const EDGE_H = { zigzag: 48, sine: 22, checker: 64 };
 // SVG for one edge over the full width W; filled area = part of the block inside the edge zone (height H).
 // Built for side 'top' (block below, reaching up); for 'bottom' it is mirrored vertically.
 function edgeSvg(type, side, W, seed) {
@@ -608,22 +608,13 @@ function edgeSvg(type, side, W, seed) {
       x += w;
     }
     d += `L${W} ${H}Z`;
-  } else if (type === 'wave') {       // bumps of different size bulge out
+  } else if (type === 'sine') {       // long, flat sine curve going up and down
+    const A = H / 2 - 1, L = rnd(380, 560), ph = rnd(0, Math.PI * 2);
     d = `M0 ${H}`;
-    for (let x = 0; x < W;) {
-      const w = rnd(18, 70), h = Math.min(H, w * rnd(0.25, 0.55)), k = H - h * 1.33;
-      d += `C${(x + w * 0.05).toFixed(1)} ${k.toFixed(1)} ${(x + w * 0.95).toFixed(1)} ${k.toFixed(1)} ${(x + w).toFixed(1)} ${H}`;
-      x += w;
+    for (let x = 0; x <= W + 8; x += 8) {
+      d += `L${x} ${(H / 2 + A * Math.sin(ph + x / L * Math.PI * 2)).toFixed(2)}`;
     }
-    d += `L${W} ${H}Z`;
-  } else if (type === 'wave-in') {    // the neighbour's bumps reach in
-    d = `M0 0`;
-    for (let x = 0; x < W;) {
-      const w = rnd(18, 70), h = Math.min(H, w * rnd(0.25, 0.55)), k = h * 1.33;
-      d += `C${(x + w * 0.05).toFixed(1)} ${k.toFixed(1)} ${(x + w * 0.95).toFixed(1)} ${k.toFixed(1)} ${(x + w).toFixed(1)} 0`;
-      x += w;
-    }
-    d += `L${W} 0L${W} ${H}L0 ${H}Z`;
+    d += `L${W + 8} ${H}Z`;
   } else if (type === 'checker') {    // two even rows of equal squares, straight
     const q = H / 2;
     for (let x = 0, i = 0; x < W; x += q, i++) {
