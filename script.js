@@ -574,9 +574,45 @@ function updateMarquee(name) {
 }
 
 loadContent().then(() => {
+  buildDividers();
   initReveal();
   initDeepLinks();
 });
+
+// ── Section dividers ──
+// Edges between the page blocks like in the booking mail: zigzag, checkerboard, waves, sometimes straight.
+// Colours are read from the two neighbouring blocks, so they follow every colour/order change.
+const DIVIDER_TYPES = ['zigzag', 'checker', 'wave-down', 'straight', 'zigzag-up', 'checker', 'wave-up'];
+function buildDividers() {
+  document.querySelectorAll('.sec-divider').forEach(d => d.remove());
+  const pageBg = getComputedStyle(document.body).backgroundColor;
+  const bgOf = el => {
+    const target = el.id === 'hero-upcoming-shows' ? el.querySelector('.hero-shows-strip') : el;
+    const c = target ? getComputedStyle(target).backgroundColor : '';
+    return (!c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)') ? pageBg : c;
+  };
+  const blocks = [document.getElementById('top'), document.getElementById('hero-upcoming-shows'),
+    ...document.querySelectorAll('main > section.section, body > section.section'), document.querySelector('footer.footer')]
+    .filter(el => el && el.offsetHeight > 0 && getComputedStyle(el).display !== 'none');
+  let n = 0;
+  for (let i = 1; i < blocks.length; i++) {
+    const above = blocks[i - 1], below = blocks[i];
+    const type = DIVIDER_TYPES[n++ % DIVIDER_TYPES.length];
+    if (type === 'straight') continue;
+    const d = document.createElement('div');
+    d.className = 'sec-divider sd-' + type;
+    d.setAttribute('aria-hidden', 'true');
+    let top = bgOf(above);
+    const bot = bgOf(below);
+    // Same colour on both sides -> pattern would vanish; draw it in the text colour of the block above
+    if (top === bot) top = getComputedStyle(above.id === 'hero-upcoming-shows' ? (above.querySelector('.hero-shows-strip') || above) : above).color;
+    d.style.setProperty('--top', top);
+    d.style.setProperty('--bot', bot);
+    below.before(d);
+    below.style.borderTop = 'none';
+    above.style.borderBottom = 'none';
+  }
+}
 
 // Cookie banner
 (function() {
@@ -1184,6 +1220,7 @@ function _lbKeyHandler(e) {
       } else {
         idx = (idx + 1) % palettes.length;         // other cubes: cycle palette
         applyPalette(palettes[idx]);
+        buildDividers();
       }
     });
   });
