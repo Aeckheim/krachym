@@ -592,16 +592,18 @@ function edgeRng(seed) {
   return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-const EDGE_H = { zigzag: 30, wave: 24, 'wave-in': 22, checker: 24 };
+const EDGE_H = { zigzag: 48, wave: 24, 'wave-in': 22, checker: 40 };
 // SVG for one edge over the full width W; filled area = part of the block inside the edge zone (height H).
 // Built for side 'top' (block below, reaching up); for 'bottom' it is mirrored vertically.
 function edgeSvg(type, side, W, seed) {
   const H = EDGE_H[type], r = edgeRng(seed), rnd = (a, b) => a + r() * (b - a);
   let d = '';
-  if (type === 'zigzag') {            // teeth of different width and length
+  if (type === 'zigzag') {            // teeth of different width and length: many short, some long spikes
     d = `M0 ${H}`;
     for (let x = 0; x < W;) {
-      const w = rnd(10, 46), h = rnd(H * 0.2, H);
+      const long = r() < 0.3;
+      const h = long ? rnd(H * 0.6, H) : rnd(H * 0.12, H * 0.45);
+      const w = long ? rnd(14, 34) : rnd(10, 40);
       d += `L${(x + w * rnd(0.3, 0.7)).toFixed(1)} ${(H - h).toFixed(1)}L${(x + w).toFixed(1)} ${H}`;
       x += w;
     }
@@ -622,12 +624,10 @@ function edgeSvg(type, side, W, seed) {
       x += w;
     }
     d += `L${W} 0L${W} ${H}L0 ${H}Z`;
-  } else if (type === 'checker') {    // two rows, columns of different width
-    const half = H / 2;
-    for (let x = 0, i = 0; x < W; i++) {
-      const w = rnd(9, 22);
-      d += `M${x.toFixed(1)} ${i % 2 ? 0 : half}h${w.toFixed(1)}v${half}h-${w.toFixed(1)}Z`;
-      x += w;
+  } else if (type === 'checker') {    // two even rows of equal squares, straight
+    const q = H / 2;
+    for (let x = 0, i = 0; x < W; x += q, i++) {
+      d += `M${x} ${i % 2 ? 0 : q}h${q}v${q}h-${q}Z`;
     }
   }
   const flip = side === 'bottom' ? ` transform='matrix(1 0 0 -1 0 ${H})'` : '';
