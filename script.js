@@ -595,7 +595,7 @@ function edgeRng(seed) {
 const EDGE_H = { zigzag: 48, sine: 22, checker: 64 };
 // SVG for one edge over the full width W; filled area = part of the block inside the edge zone (height H).
 // Built for side 'top' (block below, reaching up); for 'bottom' it is mirrored vertically.
-function edgeSvg(type, side, W, seed) {
+function edgeSvg(type, side, W, seed) {  // W may be changed (sine: one period)
   const H = EDGE_H[type], r = edgeRng(seed), rnd = (a, b) => a + r() * (b - a);
   let d = '';
   if (type === 'zigzag') {            // teeth of different width and length: many short, some long spikes
@@ -608,13 +608,14 @@ function edgeSvg(type, side, W, seed) {
       x += w;
     }
     d += `L${W} ${H}Z`;
-  } else if (type === 'sine') {       // long, flat sine curve going up and down
-    const A = H / 2 - 1, L = rnd(380, 560), ph = rnd(0, Math.PI * 2);
-    d = `M0 ${H}`;
-    for (let x = 0; x <= W + 8; x += 8) {
-      d += `L${x} ${(H / 2 + A * Math.sin(ph + x / L * Math.PI * 2)).toFixed(2)}`;
-    }
-    d += `L${W + 8} ${H}Z`;
+  } else if (type === 'sine') {       // long, flat sine curve going up and down; one period = one tile
+    const A = H / 2 - 1, L = Math.round(rnd(380, 560));
+    // drawn slightly past both tile borders (clipped by the viewBox) so repeated tiles join without seams
+    const n = Math.ceil(L / 4);
+    d = `M-2 ${H}`;
+    for (let i = -1; i <= n + 1; i++) { const x = i * L / n; d += `L${x.toFixed(2)} ${(H / 2 + A * Math.sin(x / L * Math.PI * 2)).toFixed(2)}`; }
+    d += `L${L + 2} ${H}Z`;
+    W = L;
   } else if (type === 'checker') {    // two even rows of equal squares, straight
     const q = H / 2;
     for (let x = 0, i = 0; x < W; x += q, i++) {
@@ -633,7 +634,9 @@ function buildDividers() {
     .filter(el => el && el.offsetHeight > 0 && getComputedStyle(el).display !== 'none');
   // reset from an earlier run (palette change)
   blocks.forEach(el => {
-    ['mask', 'webkitMask', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom', 'borderTop', 'borderBottom'].forEach(k => el.style[k] = '');
+    if (el._edgeAnim) { el._edgeAnim.cancel(); el._edgeAnim = null; }
+    ['mask', 'webkitMask', 'maskImage', 'webkitMaskImage', 'maskPosition', 'webkitMaskPosition', 'maskSize', 'webkitMaskSize',
+     'maskRepeat', 'webkitMaskRepeat', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom', 'borderTop', 'borderBottom'].forEach(k => el.style[k] = '');
   });
   const zOf = el => { const z = parseInt(getComputedStyle(el).zIndex, 10); return isNaN(z) ? 0 : z; };
   const edges = new Map(); // el -> {top:[type], bottom:[type]}
@@ -656,24 +659,48 @@ function buildDividers() {
     if (!edges.has(owner)) edges.set(owner, {});
     edges.get(owner)[side] = { type, seed: 1000 + i * 77 };
   }
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   edges.forEach((e, el) => {
-    const layers = [], W = Math.ceil(el.offsetWidth);
+    const W = Math.ceil(el.offsetWidth);
+    const img = [], pos = [], size = [], rep = [];
     let th = 0, bh = 0;
-    if (e.top) {
-      const [m, w, h] = edgeSvg(e.top.type, 'top', W, e.top.seed); th = h;
-      layers.push(`${edgeUrl(m, w, h)} left top / 100% ${h}px no-repeat`);
-      el.style.marginTop = `-${h}px`;
-      el.style.paddingTop = `${parseFloat(getComputedStyle(el).paddingTop) + h}px`;
+    const sines = []; // {i, side, w, h} for the waver animation
+    ['top', 'bottom'].forEach(side => {
+      if (!e[side]) return;
+      const [m, w, h] = edgeSvg(e[side].type, side, W, e[side].seed);
+      if (side === 'top') th = h; else bh = h;
+      const isSine = e[side].type === 'sine';
+      if (isSine) sines.push({ i: img.length, side, w, h });
+      img.push(edgeUrl(m, w, h));
+      pos.push(`left 0px ${side} 0px`);
+      size.push(isSine ? `${w}px ${h}px` : `100% ${h}px`);
+      rep.push(isSine ? 'repeat-x' : 'no-repeat');
+      el.style[side === 'top' ? 'marginTop' : 'marginBottom'] = `-${h}px`;
+      const pk = side === 'top' ? 'paddingTop' : 'paddingBottom';
+      el.style[pk] = `${parseFloat(getComputedStyle(el)[pk]) + h}px`;
+    });
+    // solid part reaches 1px into each edge zone -> no hairline gap between the layers
+    const ot = th ? 1 : 0, ob = bh ? 1 : 0;
+    img.push('linear-gradient(#000 0 0)'); pos.push(`left 0px top ${th - ot}px`);
+    size.push(`100% calc(100% - ${th + bh - ot - ob}px)`); rep.push('no-repeat');
+    const set = (k, v) => { el.style[k] = v; el.style['webkit' + k[0].toUpperCase() + k.slice(1)] = v; };
+    set('maskImage', img.join(', ')); set('maskPosition', pos.join(', '));
+    set('maskSize', size.join(', ')); set('maskRepeat', rep.join(', '));
+    // Sine edges waver: drift sideways and slowly get flatter / higher again
+    if (sines.length && !still) {
+      const frames = [];
+      for (let f = 0; f <= 8; f++) {
+        const t = f / 8, P = pos.slice(), S = size.slice();
+        sines.forEach(({ i, side, w, h }, k) => {
+          const hh = h * (0.7 + 0.3 * Math.cos(t * Math.PI * 2 + k));   // breathe 70..100 %
+          const x = (k % 2 ? -1 : 1) * t * w;                              // one period per cycle
+          P[i] = `left ${x.toFixed(1)}px ${side} ${(h - hh).toFixed(1)}px`;
+          S[i] = `${w}px ${hh.toFixed(1)}px`;
+        });
+        frames.push({ maskPosition: P.join(', '), webkitMaskPosition: P.join(', '), maskSize: S.join(', '), webkitMaskSize: S.join(', ') });
+      }
+      el._edgeAnim = el.animate(frames, { duration: 16000, iterations: Infinity });
     }
-    if (e.bottom) {
-      const [m, w, h] = edgeSvg(e.bottom.type, 'bottom', W, e.bottom.seed); bh = h;
-      layers.push(`${edgeUrl(m, w, h)} left bottom / 100% ${h}px no-repeat`);
-      el.style.marginBottom = `-${h}px`;
-      el.style.paddingBottom = `${parseFloat(getComputedStyle(el).paddingBottom) + h}px`;
-    }
-    layers.push(`linear-gradient(#000 0 0) left ${th}px / 100% calc(100% - ${th + bh}px) no-repeat`);
-    el.style.webkitMask = layers.join(', ');
-    el.style.mask = layers.join(', ');
   });
 }
 
