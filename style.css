@@ -2035,3 +2035,5 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 .hero-video video.playing { opacity: 1; }
 .hero::before { z-index: 0; }
 .hero-scroll, .hero-accent-v, .hero-accent-h { z-index: 1; }
+/* Red accent bar on the right edge of the hero: hidden since the background video */
+.hero-accent-v { display: none; }
