@@ -2084,3 +2084,5 @@ html[lang="ja"] .hero-show-date { min-width: 10.5em; }
 .kp-buy:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
 /* Cubes without numbers */
 .obj-cube .lofi-face::after { content: none !important; }
+/* share button above the music player: same small box as everywhere else, not full width */
+.release-detail .share-link { align-self: flex-start; width: auto; display: inline-flex; }
