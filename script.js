@@ -455,6 +455,21 @@ async function loadContent() {
   renderShows(upcomingShows, 'shows-upcoming');
   renderShows(pastShows, 'shows-past');
 
+  // Flyers of all upcoming shows in one row above the dates (one shared gallery to swipe through).
+  // Only upcoming shows: after the date the show moves to "Past" and keeps its flyer in its own gallery.
+  const flyersEl = document.getElementById('upcoming-flyers');
+  if (flyersEl) {
+    const flyers = [];
+    upcomingShows.forEach(s => (s.photos || []).forEach((p, pi) => flyers.push({ s, p, id: s._linkId + '-photo-' + (pi + 1) })));
+    const fdata = encGallery(flyers.map(f => ({ src: f.p.full || f.p.thumb, credit: f.p.credit || '', id: f.id })));
+    flyersEl.innerHTML = flyers.map((f, i) => `
+      <figure class="upcoming-flyer" onclick="openGallery('${fdata}', ${i})">
+        <img src="${f.p.full || f.p.thumb}" alt="${f.s.venue}, ${f.s.city}" loading="lazy">
+        <figcaption>${formatDate(f.s.date)}</figcaption>
+      </figure>`).join('');
+    flyersEl.style.display = flyers.length ? '' : 'none';
+  }
+
   // Activate show item closest to screen center on scroll (touch devices only)
   const showsPastEl = document.getElementById('shows-past');
   let showsSectionVisible = false;
@@ -959,7 +974,7 @@ function _lbKeyHandler(e) {
 
   // Grow the cursor over interactive things
   const hoverSel = 'a, button, input, textarea, .photos-grid img, .show-photo, ' +
-                   '.upcoming-photos-grid img, .video-card, .release-card, ' +
+                   '.upcoming-flyer img, .video-card, .release-card, ' +
                    '.release-cover-link, .shape-butterfly, .butterfly-clone';
   document.addEventListener('mouseover', (e) => {
     if (e.target.closest && e.target.closest(hoverSel)) {

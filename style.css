@@ -671,23 +671,48 @@ a { color: inherit; text-decoration: none; }
   50%      { width: 70px; opacity: 0.7; }
 }
 
-/* ── UPCOMING SHOW PHOTOS ─────────────────────────────────── */
-.upcoming-photos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-  align-items: start;
+/* ── UPCOMING SHOW FLYERS (row above the dates) ───────────── */
+.upcoming-flyers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 0.25rem 0 1rem;
+  align-items: flex-start;
 }
-.upcoming-photos-grid img {
+.upcoming-flyer {
+  margin: 0;
+  width: 120px;
+  cursor: pointer;
+  position: relative;
+}
+.upcoming-flyer img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: opacity 0.15s, transform 0.15s;
-  border: 2px solid rgba(245,245,0,0.2);
+  border: 2px solid rgba(245,245,0,0.3);
+  transform-origin: top center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  position: relative;
 }
-.upcoming-photos-grid img:hover { opacity: 0.85; transform: scale(1.02); }
+.upcoming-flyer figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-top: 0.3rem;
+  text-transform: lowercase;
+}
+/* Mouse: grow on hover, over the list below. Touch: tap opens the lightbox. */
+body:not(.touch) .upcoming-flyer:hover { z-index: 20; }
+body:not(.touch) .upcoming-flyer:hover img {
+  transform: scale(2.2);
+  border-color: var(--accent);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  z-index: 20;
+}
+body:not(.touch) .upcoming-flyer:first-child img { transform-origin: top left; }
+@media (max-width: 640px) {
+  .upcoming-flyer { width: 96px; }
+}
 
 /* ── HERO UPCOMING SHOWS STRIP ────────────────────────────── */
 .hero-shows-strip {
