@@ -191,7 +191,13 @@
         "city": "Berlin",
         "country": "DE",
         "tickets": "",
-        "photos": []
+        "photos": [],
+        "lineup": [
+          {
+            "name": "Rayo-X",
+            "url": "https://rayox.bandcamp.com/"
+          }
+        ]
       }
     ],
     "past": [
@@ -310,6 +316,16 @@
             "thumb": "images/thumb_IMG_2245.jpg",
             "full": "images/IMG_2245.JPG"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Fotbal",
+            "url": "https://fotbal668.bandcamp.com/"
+          },
+          {
+            "name": "Warm Swords",
+            "url": "https://warmswords.bandcamp.com/"
+          }
         ]
       },
       {
@@ -322,6 +338,20 @@
           {
             "thumb": "images/thumb_sXpXlXkX.jpg",
             "full": "images/sXpXlXkX.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Všetuly Sfinx",
+            "url": "https://vsetulysfinx.bandcamp.com/"
+          },
+          {
+            "name": "REK",
+            "url": "https://rek68.bandcamp.com/"
+          },
+          {
+            "name": "Amit Dagim",
+            "url": "https://amitdagim.bandcamp.com/"
           }
         ]
       },
@@ -383,6 +413,20 @@
             "thumb": "images/thumb_ränch.jpg",
             "full": "images/ränch.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "H_U_T_",
+            "url": "https://hutorg.bandcamp.com/"
+          },
+          {
+            "name": "Bilirubin",
+            "url": ""
+          },
+          {
+            "name": "Jeonmonori (전모놀이)",
+            "url": ""
+          }
         ]
       },
       {
@@ -435,6 +479,24 @@
           {
             "thumb": "images/thumb_studio177.jpg",
             "full": "images/studio177.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Ali July",
+            "url": ""
+          },
+          {
+            "name": "Selección Parcial",
+            "url": ""
+          },
+          {
+            "name": "Harpyie 29",
+            "url": ""
+          },
+          {
+            "name": "Maserati Schmidt",
+            "url": ""
           }
         ]
       },
@@ -505,6 +567,24 @@
           {
             "thumb": "images/thumb_galxx.jpg",
             "full": "images/galxx.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Ende September",
+            "url": "https://endeseptember.bandcamp.com/"
+          },
+          {
+            "name": "Sebastian der Saubere",
+            "url": "https://sebastiandersaubere.bandcamp.com/"
+          },
+          {
+            "name": "Ulla Suspekt",
+            "url": ""
+          },
+          {
+            "name": "cé st un animal bizarre",
+            "url": ""
           }
         ]
       },
@@ -640,6 +720,12 @@
             "full": "images/alles 125.png",
             "thumb": "images/thumb_alles 125.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Carlsten Powernap",
+            "url": "https://carlstenpowernap.bandcamp.com/"
+          }
         ]
       },
       {
@@ -652,6 +738,12 @@
           {
             "thumb": "images/thumb_lastchance_melbourne-print_7pm.jpg",
             "full": "images/lastchance_melbourne-print_7pm.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "Big Moist and the Smoking Durries",
+            "url": "https://open.spotify.com/artist/3hRbKdzavSE8TPCvr4BpjF"
           }
         ]
       },
@@ -724,6 +816,12 @@
             "thumb": "images/thumb_schtreik.jpg",
             "full": "images/schtreik.jpg"
           }
+        ],
+        "lineup": [
+          {
+            "name": "Schade",
+            "url": ""
+          }
         ]
       },
       {
@@ -743,6 +841,16 @@
           {
             "thumb": "images/thumb_westgermany.jpg",
             "full": "images/westgermany.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "H_U_T_",
+            "url": "https://hutorg.bandcamp.com/"
+          },
+          {
+            "name": "Bilirubin",
+            "url": ""
           }
         ]
       },
