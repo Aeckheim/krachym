@@ -139,6 +139,14 @@
         "country": "DE",
         "tickets": "",
         "photos": []
+      },
+      {
+        "date": "2027-02-01",
+        "venue": "Ikebukuro Chop (池袋手刀)",
+        "city": "Tokyo",
+        "country": "JP",
+        "tickets": "",
+        "photos": []
       }
     ],
     "past": [
