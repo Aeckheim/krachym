@@ -22,11 +22,6 @@
       "description": "demo recordings with songs about love, war and animals",
       "tracks": [
         {
-          "title": "Kill Money Industry",
-          "src": "audio/25/01-kill-money-industry.mp3",
-          "duration": 380
-        },
-        {
           "title": "Evacuate Yourself",
           "src": "audio/25/02-evacuate-yourself.mp3",
           "duration": 303
@@ -50,6 +45,11 @@
           "title": "Top Gun 33 | every war ends",
           "src": "audio/25/06-top-gun-33.mp3",
           "duration": 332
+        },
+        {
+          "title": "Kill Money Industry",
+          "src": "audio/25/01-kill-money-industry.mp3",
+          "duration": 380
         }
       ]
     }

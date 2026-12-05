@@ -1590,10 +1590,11 @@ body.touch .shows-list-past .show-item.active { opacity: 1; }
   .photos-grid img:first-child { grid-column: span 1; grid-row: span 1; }
   .show-item { grid-template-columns: 90px 1fr; gap: 0.25rem; }
   .show-tickets { display: none; }
-  .releases-grid { grid-template-columns: 1fr; }
+  .releases-grid { grid-template-columns: minmax(0, 1fr); }
   .release-card { border-right: none; }
-  .release-featured { grid-template-columns: 1fr; }
-  .release-detail { border-left: none; border-top: 2px solid #f5f500; padding: 2rem; }
+  .release-featured { grid-template-columns: minmax(0, 1fr); }
+  .release-detail { border-left: none; border-top: 2px solid #f5f500; padding: 1.5rem 1.25rem; }
+  .release-detail .kplayer { margin-right: 6px; } /* Platz fuer den Schatten, damit der Player mittig wirkt */
   .hero-inner h1 { font-size: clamp(2.5rem, 14vw, 5rem); }
 }
 
