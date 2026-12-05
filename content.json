@@ -160,8 +160,17 @@
         "city": "Halle",
         "country": "DE",
         "tickets": "",
-        "photos": [],
+        "photos": [
+          {
+            "full": "images/halle_rabatz.jpg",
+            "thumb": "images/thumb_halle_rabatz.jpg"
+          }
+        ],
         "lineup": [
+          {
+            "name": "Aufrichtiges Zappa",
+            "url": ""
+          },
           {
             "name": "Rayo-X",
             "url": "https://rayox.bandcamp.com/"
