@@ -22,19 +22,14 @@
       "description": "demo recordings with songs about love, war and animals",
       "tracks": [
         {
-          "title": "Evacuate Yourself",
-          "src": "audio/25/02-evacuate-yourself.mp3",
-          "duration": 303
-        },
-        {
-          "title": "children'n'minefields",
-          "src": "audio/25/03-children-n-minefields.mp3",
-          "duration": 190
-        },
-        {
           "title": "Loopingnation",
           "src": "audio/25/04-loopingnation.mp3",
           "duration": 256
+        },
+        {
+          "title": "Evacuate Yourself",
+          "src": "audio/25/02-evacuate-yourself.mp3",
+          "duration": 303
         },
         {
           "title": "Geigerzähler des Mittelstands",
@@ -45,6 +40,11 @@
           "title": "Top Gun 33 | every war ends",
           "src": "audio/25/06-top-gun-33.mp3",
           "duration": 332
+        },
+        {
+          "title": "children'n'minefields",
+          "src": "audio/25/03-children-n-minefields.mp3",
+          "duration": 190
         },
         {
           "title": "Kill Money Industry",
