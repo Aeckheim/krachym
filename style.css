@@ -1494,8 +1494,35 @@ body:not(.touch) .show-item:hover .show-photo {
   letter-spacing: 0.08em;
 }
 .media-dl:hover { background: var(--red); border-color: var(--red); color: #fff; }
+/* Press quotes (below the media tiles) */
+.press { margin-top: 3rem; }
+.press-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  margin: 0 0 1rem;
+  color: #f5f500;
+}
+.press-quote { margin: 0; border: 2px solid #000; box-shadow: 6px 6px 0 #000; background: #f5f500; color: #000; }
+.press-quote blockquote { margin: 0; padding: 1.5rem 1.75rem; position: relative; }
+.press-quote blockquote::before {
+  content: '\201C';
+  position: absolute; top: -0.35rem; left: 0.5rem;
+  font-size: 4rem; line-height: 1; opacity: 0.25;
+}
+.press-quote blockquote p { margin: 0 0 0.9rem; line-height: 1.6; }
+.press-quote blockquote p:last-child { margin-bottom: 0; }
+.press-cap {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+  padding: 0.6rem 0.9rem; background: #000; color: #f5f500;
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+}
+.press-cap a:not(.media-dl) { color: #f5f500; text-decoration: underline; }
+.press-cap small { font-weight: 400; opacity: 0.7; }
 @media (max-width: 640px) {
   .media-grid { grid-template-columns: 1fr; }
+  .press-quote blockquote { padding: 1.25rem 1rem; }
   .media-name small { display: block; margin-left: 0; }
 }
 
