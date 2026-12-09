@@ -244,6 +244,15 @@
         "photos": []
       },
       {
+        "date": "2027-02-07",
+        "venue": "The Old Bar",
+        "city": "Melbourne",
+        "country": "AU",
+        "tickets": "",
+        "photos": [],
+        "lineup": []
+      },
+      {
         "date": "2027-03-27",
         "venue": "K19",
         "city": "Berlin",
