@@ -206,7 +206,12 @@
         "city": "Leipzig",
         "country": "DE",
         "tickets": "",
-        "photos": [],
+        "photos": [
+          {
+            "full": "images/g16.jpg",
+            "thumb": "images/thumb_g16.jpg"
+          }
+        ],
         "lineup": [
           {
             "name": "Don Vito",
