@@ -264,7 +264,21 @@
         "city": "Tokyo",
         "country": "JP",
         "tickets": "",
-        "photos": []
+        "photos": [],
+        "lineup": [
+          {
+            "name": "CLARI HIRAOKA",
+            "url": "https://hiraokaclari.site/"
+          },
+          {
+            "name": "KANABAND",
+            "url": "https://www.kanaband.com/"
+          },
+          {
+            "name": "センターフィールド中野",
+            "url": "https://www.youtube.com/channel/UCrh-PT3Xn0FDNBcTYZt9Jzg"
+          }
+        ]
       },
       {
         "date": "2027-01-31",
