@@ -298,6 +298,20 @@
         "photos": []
       },
       {
+        "date": "2027-02-03",
+        "venue": "The Retreat Hotel",
+        "city": "Melbourne",
+        "country": "AU",
+        "tickets": "",
+        "photos": [],
+        "lineup": [
+          {
+            "name": "Keyo Roses Flying Circus",
+            "url": "https://keyorosesflyingcircus.bandcamp.com/"
+          }
+        ]
+      },
+      {
         "date": "2027-02-07",
         "venue": "The Old Bar",
         "city": "Melbourne",
