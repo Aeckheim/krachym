@@ -228,6 +228,37 @@
         "lineup": []
       },
       {
+        "date": "2027-01-25",
+        "venue": "Oriental Force",
+        "city": "Tokyo",
+        "country": "JP",
+        "tickets": "",
+        "photos": [
+          {
+            "full": "images/oriental_force_tokyo.jpg",
+            "thumb": "images/thumb_oriental_force_tokyo.jpg"
+          }
+        ],
+        "lineup": [
+          {
+            "name": "宵汀 (石川寧 x pisica)",
+            "url": ""
+          },
+          {
+            "name": "H. Flora",
+            "url": "https://freneticmagicsounds.bandcamp.com/"
+          },
+          {
+            "name": "Human Apparatus",
+            "url": "https://freneticmagicsounds.bandcamp.com/album/blutdrucksenkung-durch-hypnose"
+          },
+          {
+            "name": "Naoyasu Takahashi",
+            "url": "https://unexamineddoodle.bandcamp.com/"
+          }
+        ]
+      },
+      {
         "date": "2027-01-27",
         "venue": "Tachikawa HeartBeat (立川HeartBeat)",
         "city": "Tokyo",
@@ -260,6 +291,20 @@
         "tickets": "",
         "photos": [],
         "lineup": []
+      },
+      {
+        "date": "2027-02-17",
+        "venue": "The Hamilton Station Hotel",
+        "city": "Newcastle",
+        "country": "AU",
+        "tickets": "",
+        "photos": [],
+        "lineup": [
+          {
+            "name": "Keyo Roses Flying Circus",
+            "url": "https://keyorosesflyingcircus.bandcamp.com/"
+          }
+        ]
       },
       {
         "date": "2027-03-27",
