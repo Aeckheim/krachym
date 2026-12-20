@@ -400,7 +400,7 @@ async function loadContent() {
     return `
     <div class="video-card" id="${vid}">
       <div class="video-wrapper">
-        <iframe src="https://www.youtube-nocookie.com/embed/${v.youtube_id}"
+        <iframe src="${v.peertube_id ? `https://archive.hitness.club/videos/embed/${v.peertube_id}?p2p=0&warningTitle=0` : `https://www.youtube-nocookie.com/embed/${v.youtube_id}`}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen loading="lazy"></iframe>
       </div>
