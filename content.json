@@ -291,7 +291,12 @@
         "city": "Tokyo",
         "country": "JP",
         "tickets": "",
-        "photos": [],
+        "photos": [
+          {
+            "full": "images/substore-koenji-gaze-34.jpg",
+            "thumb": "images/thumb_substore-koenji-gaze-34.jpg"
+          }
+        ],
         "lineup": []
       },
       {
